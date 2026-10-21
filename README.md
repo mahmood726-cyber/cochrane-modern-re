@@ -118,6 +118,6 @@ Once v0.1.0 is released, cite as:
 
 > Ahmad M. (2026). cochrane-modern-re v0.1.0. Zenodo. [DOI TBC]
 
-And the companion paper when accepted:
+And the companion paper:
 
-> Ahmad M. (2026). Modern random-effects methods change clinical conclusions in X% of Cochrane pairwise meta-analyses. *Research Synthesis Methods*. [DOI TBC]
+> Ahmad M. (2026). Modern random-effects methods change the significance judgement of Cochrane pairwise meta-analyses in 8.2% of cases. *Synthēsis*. https://synthesis-medicine.org/index.php/journal/article/view/cochrane-modern-re (DOI not yet registered)
