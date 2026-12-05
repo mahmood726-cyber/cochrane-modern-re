@@ -4,6 +4,7 @@ Real data tests skip if PAIRWISE70_DIR is not resolvable (so CI on
 fresh machines still passes). Unit tests of internal helpers run
 everywhere.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -21,8 +22,8 @@ from src.loaders import (
 )
 from src.ma_types import MA
 
-
 # ---- Unit tests (always run) ----
+
 
 def test_effect_scale_mapping() -> None:
     assert _effect_scale_for("binary") == "logOR"
@@ -50,7 +51,8 @@ def test_studies_from_inputs_binary_happy_path() -> None:
             c_cases=np.array([15.0, 18.0, 11.0]),
             c_n=np.array([100.0, 120.0, 80.0]),
         ),
-        continuous=None, giv=None,
+        continuous=None,
+        giv=None,
     )
     studies = _studies_from_inputs(inputs)
     assert studies is not None
@@ -63,7 +65,8 @@ def test_studies_from_inputs_binary_happy_path() -> None:
 def test_studies_from_inputs_giv_passthrough() -> None:
     inputs = SimpleNamespace(
         data_type="giv",
-        binary=None, continuous=None,
+        binary=None,
+        continuous=None,
         giv=SimpleNamespace(
             yi=np.array([0.30, 0.25, 0.28]),
             se=np.array([0.10, 0.12, 0.11]),
@@ -79,7 +82,8 @@ def test_studies_from_inputs_drops_invalid_variance() -> None:
     """Rows with vi<=0 or NaN are dropped before the k>=2 check."""
     inputs = SimpleNamespace(
         data_type="giv",
-        binary=None, continuous=None,
+        binary=None,
+        continuous=None,
         giv=SimpleNamespace(
             yi=np.array([0.30, 0.25, np.nan]),
             se=np.array([0.10, -0.05, 0.11]),  # invalid SE must be rejected before squaring
@@ -93,7 +97,8 @@ def test_studies_from_inputs_drops_invalid_variance() -> None:
 def test_studies_from_inputs_returns_none_when_fewer_than_2_valid() -> None:
     inputs = SimpleNamespace(
         data_type="giv",
-        binary=None, continuous=None,
+        binary=None,
+        continuous=None,
         giv=SimpleNamespace(
             yi=np.array([0.30, np.nan, np.nan]),
             se=np.array([0.10, 0.12, 0.11]),
@@ -106,15 +111,19 @@ def test_studies_from_inputs_returns_none_when_fewer_than_2_valid() -> None:
 def test_studies_from_inputs_missing_payload_returns_none() -> None:
     inputs = SimpleNamespace(
         data_type="binary",
-        binary=None, continuous=None, giv=None,
+        binary=None,
+        continuous=None,
+        giv=None,
     )
     assert _studies_from_inputs(inputs) is None
 
 
 # ---- Integration tests (skip without real data) ----
 
+
 def _pairwise70_available() -> bool:
     import os
+
     default = Path(r"C:\Projects\Pairwise70\data")
     p = Path(os.environ.get("PAIRWISE70_DIR", default))
     return p.is_dir() and len(list(p.glob("*.rda"))) >= 1
@@ -139,14 +148,10 @@ def test_load_first_review() -> None:
 
 
 @skip_if_no_corpus
-def test_reproducibility_status_merged_from_atlas() -> None:
-    """After loading a handful of reviews, at least some MAs should have a
-    non-'unknown' reproducibility_status — proving the atlas.csv merge works."""
+def test_unvalidated_reproducibility_labels_are_withheld() -> None:
+    """The compatibility API must not reintroduce unvalidated external labels."""
     result = iter_mas_with_log(max_reviews=5)
-    statuses = {ma.reproducibility_status for ma in result.mas}
-    assert "reproducible" in statuses or "non_reproducible" in statuses, (
-        f"no known reproducibility status found; statuses={statuses}"
-    )
+    assert {ma.reproducibility_status for ma in result.mas} == {"unknown"}
 
 
 @skip_if_no_corpus
@@ -159,46 +164,23 @@ def test_no_duplicate_ma_ids_in_corpus() -> None:
     assert len(ids) == len(set(ids)), "duplicate ma_ids in loaded corpus"
 
 
-def test_duplicate_ma_id_hard_fails(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    """Mock the metaaudit loader to return two analyses with the same ma_id;
-    verify LoaderError('dataset_integrity_error') is raised.
+def test_duplicate_ma_id_hard_fails(monkeypatch, tmp_path):
+    import pandas as pd
 
-    This is the guard for the 'lessons.md' duplicate-id-silent-corruption
-    failure mode — we never silently pick one.
-    """
-    import src.loaders as loaders_mod
+    from src.ma_types import Study
 
-    # Fake AnalysisGroup with the minimum interface the loader uses
-    class _FakeDataType:
-        def __init__(self, v: str) -> None:
-            self.value = v
-
-    class _FakeAG:
-        def __init__(self, ma_id: str, data_type: str) -> None:
-            self.ma_id = ma_id
-            self.review_id = "fake_rev"
-            self.data_type = _FakeDataType(data_type)
-            # empty df → skip path, but duplicate check fires first
-            import pandas as pd
-            self.df = pd.DataFrame()
-
-    class _FakeReview:
-        def __init__(self) -> None:
-            self.analyses = [_FakeAG("dup_id", "binary"), _FakeAG("dup_id", "binary")]
-
-    def _fake_load_all_reviews(data_dir, max_reviews=None):
-        return [_FakeReview()]
-
-    # Patch the import inside iter_mas_with_log
-    import metaaudit.loader as ml
-    monkeypatch.setattr(ml, "load_all_reviews", _fake_load_all_reviews)
-
+    ma = MA(
+        "duplicate",
+        "r",
+        "binary",
+        "unknown",
+        "logOR",
+        (Study(0.1, 0.1), Study(0.2, 0.1)),
+        2,
+        "unknown",
+    )
+    monkeypatch.setattr(
+        "src.loaders.audit_corpus", lambda *a, **kw: ([ma, ma], pd.DataFrame(), pd.DataFrame(), [])
+    )
     with pytest.raises(LoaderError, match="dataset_integrity_error"):
-        iter_mas_with_log(
-            max_reviews=1,
-            # The mocked loader needs no actual Pairwise70 files, so give
-            # it a disposable path rather than requiring local config.
-            pairwise70_dir=tmp_path,
-            metaaudit_dir=Path(ml.__file__).resolve().parent,
-            atlas_csv=tmp_path / "not_provisioned_atlas.csv",
-        )
+        iter_mas_with_log(pairwise70_dir=tmp_path)

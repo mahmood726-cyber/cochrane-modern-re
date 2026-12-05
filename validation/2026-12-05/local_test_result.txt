@@ -1,0 +1,3 @@
+Fully provisioned local test suite: 103 passed, 0 failed, 0 skipped.
+Follow-up profile-free R preflight: 6 passed.
+R 4.5.0; metafor 4.8-0; see R_session_info.txt.

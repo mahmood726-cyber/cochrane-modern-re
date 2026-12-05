@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from src.corpus_audit import audit_corpus, digest
-from src.methods import _find_rscript, run_batch
+from src.methods import _find_rscript, run_all_frequentist
 
 METHODS = ("DL", "REML_only", "REML_HKSJ", "REML_HKSJ_PI", "REML_guidance")
 
@@ -125,15 +125,12 @@ def main(data_dir: Path, out_dir: Path, build_only: bool):
     if build_only:
         return
     allrows = []
-    for method in METHODS:
-        for scale in sorted({m.effect_scale for m in mas}):
-            group = [m for m in mas if m.effect_scale == scale]
-            for start in range(0, len(group), 250):
-                batch = group[start : start + 250]
-                allrows.extend(
-                    asdict(r) for r in run_batch(method=method, effect_scale=scale, mas=batch)
-                )
-                print(f"{method} {scale}: {min(start + 250, len(group))}/{len(group)}", flush=True)
+    for scale in sorted({m.effect_scale for m in mas}):
+        group = [m for m in mas if m.effect_scale == scale]
+        for start in range(0, len(group), 250):
+            batch = group[start : start + 250]
+            allrows.extend(asdict(r) for r in run_all_frequentist(effect_scale=scale, mas=batch))
+            print(f"All methods {scale}: {min(start + 250, len(group))}/{len(group)}", flush=True)
     results = pd.DataFrame(allrows)
     results.to_parquet(out_dir / "method_results.parquet", index=False)
     summaries(results, audit).to_csv(out_dir / "summary.csv", index=False)

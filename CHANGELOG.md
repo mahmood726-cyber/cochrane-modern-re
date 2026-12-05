@@ -55,3 +55,26 @@ Initial demonstrator release. Headline results:
 **Bayesian comparator:** deferred to overnight run (~3 hrs compute at corpus scale).
 
 Companion paper in preparation for Research Synthesis Methods.
+
+### Numerical validation follow-up, 5 December 2026
+
+The first independent Python check found 36 REML-related interval discrepancies,
+mostly caused by near-zero optimizer residue selecting HKSJ in the conditional
+sensitivity. REML precision and the constrained zero boundary are now checked
+explicitly, and all inference variants share one REML fit. Numerical stability
+warnings produce failures. The earlier mismatch report is archived transparently;
+the final check is recorded under validation/2026-12-05/.
+
+The compatibility loader now uses the corrected constructor as well. Its helpers
+no longer require MetaAudit, and unvalidated atlas labels cannot re-enter results.
+The six-review integration snapshot changes from 37 pooled groups to 90 distinct
+analysis keys; the snapshot is reviewed and tests cannot silently regenerate it.
+Historical headline-rate regression snapshots are archived, not used as acceptance
+criteria for the corrected analysis. The fully provisioned local suite passes
+103 tests, including the real-corpus integration and Bayesian helper checks.
+
+The first remote slow-tier job exposed an environment issue: `--vanilla` correctly
+skips project startup profiles, so restored renv packages were not visible in the
+R subprocess. Both CI workflows now export the restored library paths explicitly
+via R_LIBS_USER, and preflight uses the same profile-free startup as the methods.
+The original failed run is retained in Actions history; it is not called passed.

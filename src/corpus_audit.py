@@ -64,10 +64,16 @@ def effects(df: pd.DataFrame, kind: str) -> tuple[np.ndarray, np.ndarray, np.nda
     return yi, vi, valid
 
 
-def audit_corpus(data_dir: Path) -> tuple[list[MA], pd.DataFrame, pd.DataFrame, list[dict]]:
+def audit_corpus(
+    data_dir: Path, *, max_reviews: int | None = None
+) -> tuple[list[MA], pd.DataFrame, pd.DataFrame, list[dict]]:
     files = sorted(data_dir.glob("*.rda"))
     if not files:
         raise ValueError(f"No .rda files: {data_dir}")
+    if max_reviews is not None:
+        if max_reviews < 1:
+            raise ValueError("max_reviews must be positive")
+        files = files[:max_reviews]
     mas = []
     audit = []
     rows = []

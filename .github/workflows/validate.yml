@@ -15,6 +15,11 @@ jobs:
         with:
           r-version: '4.5.2'
       - uses: r-lib/actions/setup-renv@v2
+      - name: Expose restored libraries to profile-free R runners
+        shell: Rscript {0}
+        run: |
+          cat(paste0("R_LIBS_USER=", paste(.libPaths(), collapse=.Platform$path.sep), "\n"),
+              file=Sys.getenv("GITHUB_ENV"), append=TRUE)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

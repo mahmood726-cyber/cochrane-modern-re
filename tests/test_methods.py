@@ -4,6 +4,7 @@ Covers Tasks 3.2 (wrapper validation), 3.3 (HKSJ floor), 3.4 (k boundaries).
 Expected values pre-computed in tests/fixtures/expected_metafor.json by
 scripts/generate_expected.R — regenerate that file if the method set changes.
 """
+
 from __future__ import annotations
 
 import json
@@ -19,10 +20,14 @@ METHODS = ("DL", "REML_only", "REML_HKSJ_PI")
 
 def _build_ma(ma_id: str, yi: list[float], vi: list[float]) -> MA:
     return MA(
-        ma_id=ma_id, review_id="test", outcome_type="binary",
-        outcome_code="unknown_outcome", effect_scale="logOR",
+        ma_id=ma_id,
+        review_id="test",
+        outcome_type="binary",
+        outcome_code="unknown_outcome",
+        effect_scale="logOR",
         studies=tuple(Study(yi=y, vi=v) for y, v in zip(yi, vi)),
-        k=len(yi), reproducibility_status="reproducible",
+        k=len(yi),
+        reproducibility_status="reproducible",
     )
 
 
@@ -70,13 +75,14 @@ def test_pi_uses_hksj_floor_when_tau2_zero() -> None:
     """
     for name, yi, vi in (
         ("binary_k3_moderate_het", [-0.30, 0.10, -0.20], [0.05, 0.07, 0.06]),
-        ("continuous_k10_mixed",
-         [0.20, 0.25, -0.10, 0.15, 0.40, 0.05, 0.50, -0.05, 0.30, 0.00],
-         [0.05] * 10),
+        (
+            "continuous_k10_mixed",
+            [0.20, 0.25, -0.10, 0.15, 0.40, 0.05, 0.50, -0.05, 0.30, 0.00],
+            [0.05] * 10,
+        ),
     ):
         ma = _build_ma(name, yi, vi)
-        result = run_batch(method="REML_HKSJ_PI", effect_scale="logOR",
-                           mas=[ma])[0]
+        result = run_batch(method="REML_HKSJ_PI", effect_scale="logOR", mas=[ma])[0]
         assert result.converged
         assert result.tau2 == pytest.approx(0, abs=1e-12)
         assert result.pi_lo == pytest.approx(result.ci_lo, abs=1e-9)
@@ -107,10 +113,14 @@ def test_continuous_k10_fixture_matches(expected: dict) -> None:
     yi = [0.20, 0.25, -0.10, 0.15, 0.40, 0.05, 0.50, -0.05, 0.30, 0.00]
     vi = [0.05] * 10
     ma = MA(
-        ma_id="continuous_k10_mixed", review_id="test", outcome_type="continuous",
-        outcome_code="unknown_outcome", effect_scale="MD",
+        ma_id="continuous_k10_mixed",
+        review_id="test",
+        outcome_type="continuous",
+        outcome_code="unknown_outcome",
+        effect_scale="MD",
         studies=tuple(Study(yi=y, vi=v) for y, v in zip(yi, vi)),
-        k=len(yi), reproducibility_status="reproducible",
+        k=len(yi),
+        reproducibility_status="reproducible",
     )
     result = run_batch(method="REML_HKSJ_PI", effect_scale="MD", mas=[ma])[0]
     assert result.estimate == pytest.approx(fx["estimate"], abs=1e-6)
@@ -140,8 +150,7 @@ def test_hksj_floor_prevents_narrowing_below_dl() -> None:
 def test_batch_of_multiple_mas() -> None:
     """Validate batching: one R subprocess call handles multiple MAs correctly."""
     mas = [
-        _build_ma("a", [-0.12, -0.18, -0.05, -0.22, -0.10],
-                  [0.010, 0.015, 0.020, 0.008, 0.012]),
+        _build_ma("a", [-0.12, -0.18, -0.05, -0.22, -0.10], [0.010, 0.015, 0.020, 0.008, 0.012]),
         _build_ma("b", [-0.30, -0.20, -0.25], [0.05, 0.07, 0.06]),
         _build_ma("c", [-0.10, -0.15], [0.02, 0.025]),
     ]
@@ -158,3 +167,13 @@ def test_batch_of_multiple_mas() -> None:
 
 def test_empty_batch_returns_empty_list() -> None:
     assert run_batch(method="DL", effect_scale="logOR", mas=[]) == []
+
+
+def test_guidance_zero_heterogeneity_boundary_uses_wald():
+    """Optimizer residue at tau2=0 must not select a t interval."""
+    ma = _build_ma("boundary", [0.20, 0.21, 0.22, 0.205], [0.01, 0.02, 0.03, 0.015])
+    wald = run_batch(method="REML_only", effect_scale="logOR", mas=[ma])[0]
+    guidance = run_batch(method="REML_guidance", effect_scale="logOR", mas=[ma])[0]
+    assert guidance.converged and guidance.tau2 == 0.0
+    assert guidance.ci_lo == pytest.approx(wald.ci_lo, abs=1e-10)
+    assert guidance.ci_hi == pytest.approx(wald.ci_hi, abs=1e-10)

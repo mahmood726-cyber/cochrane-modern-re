@@ -3,6 +3,7 @@
 Batches by (effect_scale × method) and calls `Rscript run_metafor.R` or
 `Rscript run_bayesmeta.R` with JSON over stdio. Returns MethodResult objects.
 """
+
 from __future__ import annotations
 
 import json
@@ -27,8 +28,12 @@ DeterministicMethod = Literal["DL", "REML_only", "REML_HKSJ", "REML_HKSJ_PI", "R
 # Tau prior half-normal scale — 0.5 for log-scale outcomes, 1.0 for SMD/MD/GIV.
 # Per spec §2.2. Override via run_bayesmeta(tau_prior_scale=...).
 _DEFAULT_TAU_SCALE = {
-    "logRR": 0.5, "logOR": 0.5, "logHR": 0.5,
-    "SMD": 1.0, "MD": 1.0, "GIV": 1.0,
+    "logRR": 0.5,
+    "logOR": 0.5,
+    "logHR": 0.5,
+    "SMD": 1.0,
+    "MD": 1.0,
+    "GIV": 1.0,
 }
 
 
@@ -46,15 +51,14 @@ def _call_r(script: Path, payload: dict) -> list[dict]:
     proc = subprocess.run(
         [_find_rscript(), "--vanilla", str(script)],
         input=json.dumps(payload, allow_nan=False),
+        check=False,
         capture_output=True,
         text=True,
         encoding="utf-8",
         timeout=BATCH_TIMEOUT_SEC,
     )
     if proc.returncode != 0:
-        raise RuntimeError(
-            f"R subprocess failed (exit={proc.returncode}): {proc.stderr[-2000:]}"
-        )
+        raise RuntimeError(f"R subprocess failed (exit={proc.returncode}): {proc.stderr[-2000:]}")
     # R may emit warning messages on stderr; they're not fatal. Parse stdout.
     try:
         return json.loads(proc.stdout)
@@ -71,8 +75,7 @@ def _batch_payload(mas: Sequence[MA]) -> list[dict]:
     for m in mas:
         if m.k != len(m.studies):
             raise ValueError(f"{m.ma_id}: k does not match study count")
-        if any(not math.isfinite(s.yi) or not math.isfinite(s.vi) or s.vi <= 0
-               for s in m.studies):
+        if any(not math.isfinite(s.yi) or not math.isfinite(s.vi) or s.vi <= 0 for s in m.studies):
             raise ValueError(f"{m.ma_id}: non-finite effect or invalid variance")
     return [
         {
@@ -148,7 +151,11 @@ def run_bayesmeta(
     """
     if not mas:
         return []
-    scale = tau_prior_scale if tau_prior_scale is not None else _DEFAULT_TAU_SCALE.get(effect_scale, 0.5)
+    scale = (
+        tau_prior_scale
+        if tau_prior_scale is not None
+        else _DEFAULT_TAU_SCALE.get(effect_scale, 0.5)
+    )
     payload = {
         "effect_scale": effect_scale,
         "tau_prior_scale": float(scale),
@@ -176,3 +183,26 @@ def _to_bayes_result(raw: dict) -> MethodResult:
         ess=raw.get("ess"),
         reason_code=raw.get("reason_code", ""),
     )
+
+
+def run_all_frequentist(*, effect_scale: str, mas: Sequence[MA]) -> list[MethodResult]:
+    """Fit each heterogeneity model once and derive all five inference variants."""
+    if not mas:
+        return []
+    if any(m.effect_scale != effect_scale for m in mas):
+        raise ValueError("mixed effect scales in method batch")
+    raw = _call_r(
+        R_SCRIPTS / "run_metafor.R",
+        {
+            "method": "all",
+            "effect_scale": effect_scale,
+            "batch": _batch_payload(mas),
+        },
+    )
+    methods = {"DL", "REML_only", "REML_HKSJ", "REML_HKSJ_PI", "REML_guidance"}
+    expected = {(m.ma_id, name) for m in mas for name in methods}
+    if len(raw) != len(expected) or {(r["ma_id"], r["method"]) for r in raw} != expected:
+        raise RuntimeError("R result identifiers/cardinality do not match input")
+    if any(type(r["converged"]) is not bool for r in raw):
+        raise RuntimeError("R convergence field must be a JSON boolean")
+    return [_to_metafor_result(r, r["method"]) for r in raw]

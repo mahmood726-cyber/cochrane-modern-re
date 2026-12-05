@@ -34,14 +34,14 @@ replay in the lockfile environment remains a release requirement.
 pip install -e '.[dev]'
 git clone https://github.com/mahmood726-cyber/Pairwise70.git external/Pairwise70
 git -C external/Pairwise70 checkout c9115b3acde1a0c4df2834de3b57ce1f74322f85
-python analysis/05_audited_reanalysis.py --data-dir external/Pairwise70/data
-python scripts/independent_numeric_check.py outputs/audit_2026-12-05
+python analysis/05_audited_reanalysis.py --data-dir external/Pairwise70/data --out-dir outputs/audit_2026-12-05_final
+python scripts/independent_numeric_check.py outputs/audit_2026-12-05_final
 pytest -q
 ```
 
 The canonical analysis does not require MetaAudit or reproduction-status labels.
 Older `analysis/01`–`04` scripts and the legacy loader are retained for historical
-inspection; the loader now refuses inputs that cross comparison groups. They are
+inspection; the compatibility loader now delegates to the corrected corpus construction. They are
 not the release path for the repaired study.
 
 Outputs contain a SHA-256 corpus manifest, per-analysis exclusions, per-row effect
@@ -77,3 +77,15 @@ References: [Cochrane Handbook, chapter 10](https://www.cochrane.org/authors/han
 
 MIT for the code; see LICENSE. Record and verify the source corpus's provenance
 and applicable reuse terms before any archival release. No DOI is asserted.
+
+The repaired REML fit uses an absolute Fisher-scoring threshold of 1e-10 and up
+to 1,000 iterations. The constrained tau²=0 boundary is checked against the fitted
+restricted likelihood and the likelihood score at zero; only floating-point
+roundoff is allowed in that comparison. This avoids using optimizer residue as
+observed heterogeneity in the conditional sensitivity rule. All inference variants
+share the same fitted REML model within an analysis.
+
+R subprocesses use `--vanilla`. When using a restored renv library, expose its
+library paths through `R_LIBS_USER` before invoking Python; the CI workflows do
+this explicitly. Restoring renv alone does not make project libraries visible to
+a profile-free subprocess. Preflight tests use the same profile-free startup.

@@ -1,10 +1,5 @@
-"""Preflight: verify the environment is ready BEFORE running any other test.
+"""Verify runtime dependencies, the optional corpus path, and safe MID configuration."""
 
-Per rules.md 'verification readiness preflight': check R, metafor, bayesmeta,
-jsonlite, Rscript invocable, Pairwise70 dir resolves, MetaAudit dir resolves,
-atlas.csv present, MID YAML parses. Downstream tests are meaningless if any
-of these fail — surface it early.
-"""
 from __future__ import annotations
 
 import shutil
@@ -27,7 +22,7 @@ def _find_rscript() -> str:
 
 def _run_rscript(code: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [_find_rscript(), "-e", code],
+        [_find_rscript(), "--vanilla", "-e", code],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -36,7 +31,7 @@ def _run_rscript(code: str) -> subprocess.CompletedProcess[str]:
 
 
 def test_rscript_invokable() -> None:
-    result = _run_rscript('cat(R.version$major, R.version$minor)')
+    result = _run_rscript("cat(R.version$major, R.version$minor)")
     assert result.returncode == 0, result.stderr
     # Require R >= 4.5 (documented minimum); accept any forward-compatible 4.5+
     # runtime (the method suite is validated against metafor/bayesmeta at 1e-6
@@ -75,25 +70,6 @@ def test_pairwise70_dir_resolves(pairwise70_dir: Path | None) -> None:
     rda_files = list(pairwise70_dir.glob("*.rda"))
     assert len(rda_files) >= 100, (
         f"PAIRWISE70_DIR has only {len(rda_files)} .rda files; expected 100+."
-    )
-
-
-def test_metaaudit_dir_resolves(metaaudit_dir: Path | None) -> None:
-    if metaaudit_dir is None:
-        pytest.skip("METAAUDIT_DIR not set and no paths_local.py — data-dependent test")
-    assert metaaudit_dir.is_dir(), f"METAAUDIT_DIR does not resolve: {metaaudit_dir}"
-    for required in ("__init__.py", "loader.py", "recompute.py"):
-        assert (metaaudit_dir / required).exists(), (
-            f"METAAUDIT_DIR missing required file: {required}"
-        )
-
-
-def test_atlas_csv_present(atlas_csv: Path | None) -> None:
-    if atlas_csv is None:
-        pytest.skip("REPRO_FLOOR_ATLAS_DIR not set — data-dependent test")
-    assert atlas_csv.exists(), (
-        f"repro-floor-atlas atlas.csv missing: {atlas_csv}. "
-        "Set REPRO_FLOOR_ATLAS_DIR or run repro-floor-atlas scripts/run_atlas.py."
     )
 
 

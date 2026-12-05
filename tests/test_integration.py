@@ -7,6 +7,7 @@ Skipped automatically if PAIRWISE70_DIR isn't resolvable.
 
 Budget: <300 s (Bayesian is slow; skipped from smoke by default).
 """
+
 from __future__ import annotations
 
 import json
@@ -40,9 +41,7 @@ skip_if_no_corpus = pytest.mark.skipif(
 
 
 @skip_if_no_corpus
-def test_end_to_end_smoke_first_six_reviews(
-    mid_lookup_path: Path, tmp_path: Path
-) -> None:
+def test_end_to_end_smoke_first_six_reviews(mid_lookup_path: Path, tmp_path: Path) -> None:
     # 1. Load
     result = iter_mas_with_log(max_reviews=6)
     mas = result.mas
@@ -73,7 +72,8 @@ def test_end_to_end_smoke_first_six_reviews(
     flips = []
     for m in mas:
         flip = classify_flip(
-            dl_results[m.ma_id], hksj_results[m.ma_id],
+            dl_results[m.ma_id],
+            hksj_results[m.ma_id],
             effect_scale=m.effect_scale,
             outcome_code=m.outcome_code,
             mid_table=mid_table,
@@ -82,11 +82,17 @@ def test_end_to_end_smoke_first_six_reviews(
     assert len(flips) == len(mas)
 
     # 4. Aggregate
-    meta = pd.DataFrame([
-        {"ma_id": m.ma_id, "outcome_type": m.outcome_type,
-         "reproducibility_status": m.reproducibility_status, "k": m.k}
-        for m in mas
-    ])
+    meta = pd.DataFrame(
+        [
+            {
+                "ma_id": m.ma_id,
+                "outcome_type": m.outcome_type,
+                "reproducibility_status": m.reproducibility_status,
+                "k": m.k,
+            }
+            for m in mas
+        ]
+    )
     tier1 = aggregate_flips(flips, meta, tier="tier1_sig_flip")
     tier2 = aggregate_flips(flips, meta, tier="tier2_direction_flip")
     tier3 = aggregate_flips(flips, meta, tier="tier3_mid_flip")
@@ -102,11 +108,14 @@ def test_end_to_end_smoke_first_six_reviews(
     # 5. Dashboard renders
     out = tmp_path / "index.html"
     build_dashboard(
-        tier1_df=tier1, tier2_df=tier2, tier3_df=tier3,
+        tier1_df=tier1,
+        tier2_df=tier2,
+        tier3_df=tier3,
         headline_rate=overall_flip_rate(tier1),
         n_mas=len(mas),
         n_reviews=len({m.review_id for m in mas}),
-        version="smoke", output=out,
+        version="smoke",
+        output=out,
     )
     assert out.exists()
     assert "Flip Atlas" in out.read_text(encoding="utf-8")
@@ -120,14 +129,19 @@ def test_end_to_end_smoke_first_six_reviews(
         "tier2_flips": int(tier2["n_flips"].sum()),
         "tier2_comparable": int(tier2["n_comparable"].sum()),
     }
-    if not _SNAPSHOT.exists():
-        _SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
-        _SNAPSHOT.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        pytest.skip(f"snapshot created at {_SNAPSHOT}; rerun to verify stability")
+    assert _SNAPSHOT.exists(), (
+        "Reviewed integration snapshot is required; tests must not create their own baseline"
+    )
 
     expected = json.loads(_SNAPSHOT.read_text(encoding="utf-8"))
-    for key in ("n_mas", "n_reviews", "tier1_flips", "tier1_comparable",
-                "tier2_flips", "tier2_comparable"):
+    for key in (
+        "n_mas",
+        "n_reviews",
+        "tier1_flips",
+        "tier1_comparable",
+        "tier2_flips",
+        "tier2_comparable",
+    ):
         assert summary[key] == expected[key], (
             f"{key} drifted: expected {expected[key]}, got {summary[key]}. "
             f"If intentional, delete {_SNAPSHOT} and rerun."

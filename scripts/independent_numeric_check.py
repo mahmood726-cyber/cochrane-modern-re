@@ -104,7 +104,7 @@ def main():
             scaled = float(np.max(abs(ref - actual) / (1 + abs(actual))))
             max_scaled_error = max(max_scaled_error, scaled)
             # Two independent numerical optimisers need a declared practical tolerance.
-            if not np.allclose(ref, actual, rtol=2e-4, atol=2e-5):
+            if not np.allclose(ref, actual, rtol=1e-6, atol=1e-7):
                 errors.append(
                     {
                         "ma_id": mid,
@@ -123,7 +123,7 @@ def main():
         "REML_method_results_checked": n_reml,
         "REML_max_scaled_error": max_scaled_error,
         "tolerance_DL": "rtol=atol=1e-8",
-        "tolerance_REML": "rtol=2e-4; atol=2e-5",
+        "tolerance_REML": "rtol=1e-6; atol=1e-7",
         "seed": 20261205,
         "scope": "numerical implementation only; source-data and clinical validity not established",
         "errors": errors,
