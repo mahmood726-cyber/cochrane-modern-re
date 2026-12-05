@@ -34,21 +34,23 @@ jobs:
       - name: Scientific regression and numerical-method tests
         run: >-
           python -m pytest -q tests/test_scientific_audit.py
-          tests/test_methods.py tests/test_flip_classifier.py
+          tests/test_source_checks.py tests/test_methods.py tests/test_flip_classifier.py
           tests/test_aggregator.py tests/test_contracts.py
-      - name: Rebuild audited corpus and fit all comparisons
-        run: python analysis/05_audited_reanalysis.py --data-dir external/Pairwise70/data
-      - name: Independent numerical checks
-        run: python scripts/independent_numeric_check.py outputs/audit_2026-12-05
+      - name: Rebuild source-compatible corpus and fit all comparisons
+        run: python analysis/06_complete_scientific_checks.py --data-dir external/Pairwise70/data --out-dir outputs/source_checks
+      - name: Full independent numerical checks
+        run: python scripts/replay_source_effects.py outputs/source_checks --verify-only
       - name: Retain audit evidence
         uses: actions/upload-artifact@v4
         with:
           name: audited-validation-evidence
           path: |
-            outputs/audit_2026-12-05/summary.csv
-            outputs/audit_2026-12-05/corpus_manifest.json
-            outputs/audit_2026-12-05/run_manifest.json
-            outputs/audit_2026-12-05/method_failures.csv
-            outputs/audit_2026-12-05/analysis_audit.csv
-            outputs/audit_2026-12-05/independent_numeric_check.json
-            outputs/audit_2026-12-05/R_session_info.txt
+            outputs/source_checks/sensitivity_summary.csv
+            outputs/source_checks/scientific_checks_manifest.json
+            outputs/source_checks/native_method_failures.csv
+            outputs/source_checks/source_analysis_checks.csv
+            outputs/source_checks/independent_numeric_check.json
+            outputs/source_checks/review_version_checks.csv
+            outputs/source_checks/settings_inventory.json
+            outputs/source_checks/export_precision_audit.csv
+            outputs/source_checks/R_session_info.txt

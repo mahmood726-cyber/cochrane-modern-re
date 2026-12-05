@@ -17,6 +17,7 @@ import pandas as pd
 import pyreadr
 
 from src.ma_types import MA, Study
+from src.source_checks import overall_rows
 
 BINARY = ["Experimental.cases", "Experimental.N", "Control.cases", "Control.N"]
 CONTINUOUS = [
@@ -137,6 +138,7 @@ def audit_corpus(
                 kind = "binary"  # all-zero events are retained in the audit, not analysed
             else:
                 kind = "ambiguous"
+            overall_mask = overall_rows(g).to_numpy()
             rec = {
                 "ma_id": mid,
                 "review_id": path.stem,
@@ -152,11 +154,16 @@ def audit_corpus(
                 "duplicate_study_labels": 0,
                 "missing_study_labels": 0,
                 "multiple_analysis_groups": False,
-                "non_overall_rows": int(
-                    (~g["Applicability"].isin(["SUBGROUP_AND_OVERALL", "OVERALL_ONLY"])).sum()
+                "non_overall_rows": int((~overall_mask).sum()),
+                "unknown_applicability_rows": int(
+                    (
+                        ~g["Applicability"].isin(
+                            ["SUBGROUP_AND_OVERALL", "OVERALL_ONLY", "SUBGROUP_ONLY"]
+                        )
+                    ).sum()
                 )
                 if "Applicability" in g
-                else len(g),
+                else 0,
                 "screened": False,
                 "reason": "",
             }
@@ -176,23 +183,28 @@ def audit_corpus(
                     )
                 continue
             yi, vi, valid = effects(g, kind)
+            invalid_overall = overall_mask & ~valid
+            valid &= overall_mask
             labels = (
                 g["Study"].fillna("").astype(str).str.strip()
                 if "Study" in g
                 else pd.Series([""] * len(g), index=g.index)
             )
             # Screen the complete source analysis, including rows excluded numerically.
-            rec["duplicate_study_labels"] = int(labels[labels != ""].duplicated().sum())
-            rec["missing_study_labels"] = int((labels == "").sum())
+            overall_labels = labels.iloc[np.flatnonzero(overall_mask)]
+            rec["duplicate_study_labels"] = int(
+                overall_labels[overall_labels != ""].duplicated().sum()
+            )
+            rec["missing_study_labels"] = int((overall_labels == "").sum())
             rec["multiple_analysis_groups"] = bool(
                 "Analysis.group" in g and g["Analysis.group"].nunique(dropna=False) > 1
             )
             rec["n_valid"] = int(valid.sum())
-            rec["n_invalid_or_uninformative"] = int((~valid).sum())
+            rec["n_invalid_or_uninformative"] = int(invalid_overall.sum())
             reasons = []
             if valid.sum() < 2:
                 reasons.append("fewer_than_two_valid_rows")
-            if (~valid).any():
+            if invalid_overall.any():
                 reasons.append("invalid_or_uninformative_rows")
             if rec["duplicate_study_labels"]:
                 reasons.append("repeated_study_label")
@@ -200,8 +212,8 @@ def audit_corpus(
                 reasons.append("missing_study_label")
             if rec["multiple_analysis_groups"]:
                 reasons.append("multiple_analysis_groups")
-            if rec["non_overall_rows"]:
-                reasons.append("subgroup_only_or_unknown_applicability")
+            if rec["unknown_applicability_rows"]:
+                reasons.append("unknown_applicability")
             if kind == "giv":
                 reasons.append("unverified_giv_scale")
             rec["reason"] = ";".join(reasons)

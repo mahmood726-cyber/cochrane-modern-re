@@ -1,3 +1,7 @@
+> **Historical repair record.** The follow-up checks, revised binary scope and
+> current readiness assessment are in [CHECK_CLOSURE_2026-12-05.md](CHECK_CLOSURE_2026-12-05.md).
+> The counts and preliminary holds below describe the earlier common-measure run.
+
 # Article 1: scientific repair record
 
 5 December 2026 · cochrane-modern-re · unpublished working manuscript

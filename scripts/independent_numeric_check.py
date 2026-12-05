@@ -64,6 +64,7 @@ def statistics(y, v, tau, method):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--sample-size", default="500", help="Number of screened analyses, or all")
     args = parser.parse_args()
     d = args.directory
     inputs = {m["ma_id"]: m for m in json.loads((d / "analysis_inputs.json").read_text())}
@@ -84,7 +85,12 @@ def main():
         checked += 1
     candidates = audit[audit.screened].copy()
     candidates["k"] = candidates.n_valid
-    sample = candidates.sample(n=min(500, len(candidates)), random_state=20261205)
+    sample_n = (
+        len(candidates)
+        if args.sample_size == "all"
+        else min(int(args.sample_size), len(candidates))
+    )
+    sample = candidates.sample(n=sample_n, random_state=20261205)
     extremes = pd.concat(
         [g.sort_values("k").head(3) for _, g in candidates.groupby("outcome_type")]
         + [g.sort_values("k").tail(3) for _, g in candidates.groupby("outcome_type")]

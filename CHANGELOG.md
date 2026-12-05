@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026-12-05 source checks — unreleased]
+
+- Add full source-row numerical compatibility and export-rounding checks.
+- Follow official Cochrane applicability defaults and overall-row selection.
+- Resolve duplicate review versions and add design/dependence sensitivities.
+- Preserve compatible OR/RR families for the proposed binary manuscript.
+- Check every compatible analysis with an independently written optimizer.
+- Fix a REML local-likelihood-basin case using a profile-guided additional start.
+- Retain explicit failures, directed denominators, missing-result bounds and provenance limits.
+- Document prior literature and replication/extension scope without first-ever claims.
+
+
 All notable changes to `cochrane-modern-re` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).

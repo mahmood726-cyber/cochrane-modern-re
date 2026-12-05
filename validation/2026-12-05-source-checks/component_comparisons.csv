@@ -1,0 +1,6 @@
+baseline,comparator,n_comparable,n_baseline_significant,n_baseline_nonsignificant,n_sig_to_nonsig,n_nonsig_to_sig,n_changes
+DL,REML_only,4000,1311,2689,23,43,66
+REML_only,REML_HKSJ,4000,1331,2669,498,118,616
+REML_only,REML_HKSJ_PI,4000,1331,2669,659,0,659
+REML_HKSJ,REML_HKSJ_PI,4000,951,3049,279,0,279
+REML_only,REML_guidance,4000,1331,2669,202,4,206

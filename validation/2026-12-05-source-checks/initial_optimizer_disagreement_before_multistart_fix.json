@@ -1,0 +1,45 @@
+{
+  "status": "mismatch_requires_review",
+  "DL_analyses_checked": 4086,
+  "REML_analyses_selected": 4086,
+  "REML_method_results_checked": 16288,
+  "REML_max_scaled_error": 0.3079746633815116,
+  "tolerance_DL": "rtol=atol=1e-8",
+  "tolerance_REML": "rtol=1e-6; atol=1e-7",
+  "seed": 20261205,
+  "scope": "numerical implementation only; source-data and clinical validity not established",
+  "errors": [
+    {
+      "ma_id": "CD011689_pub4_data__G10__A11",
+      "method": "REML_only",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.2659574739565397,
+      "tau2_python": 0.13142693792159374,
+      "tau2_R": 0.0
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G10__A11",
+      "method": "REML_HKSJ",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.22699716584347057,
+      "tau2_python": 0.13142693792159374,
+      "tau2_R": 0.0
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G10__A11",
+      "method": "REML_HKSJ_PI",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.22786525623758208,
+      "tau2_python": 0.13142693792159374,
+      "tau2_R": 0.0
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G10__A11",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.3079746633815116,
+      "tau2_python": 0.13142693792159374,
+      "tau2_R": 0.0
+    }
+  ]
+}

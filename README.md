@@ -1,91 +1,121 @@
 # cochrane-modern-re
 
-**Unpublished working study — scientific repair in progress (5 December 2026).**
-The author confirmed it is unpublished. Website publication metadata must not be
-used as evidence of publication. The historical draft and 8.2% headline are
-withdrawn from active reporting pending a rebuilt analysis and source validation.
+**Unpublished methods study — source-format and numerical checks updated on
+5 December 2026.** The proposed article uses a conservative binary benchmark.
+The original 8.2% headline and clinical-MID claims are withdrawn.
 
-## Why the original results cannot be reused
+The author confirms direct Cochrane downloads. We checked the processing and
+interpretation of the converted export rows, including comparison identifiers,
+applicability, effect-family compatibility, export rounding, review versions,
+design footnotes, and dependence sensitivities. The original ZIP/settings CSVs
+have not been located, so their byte identity and original pooled-model settings
+are not claimed verified. Independent human peer review remains required before
+publication.
 
-The old loader grouped by `Analysis.number` alone. In this corpus the number can
-restart under `Analysis.group`, so distinct comparisons were merged. It also
-identified data types from nonmissing fields even where exporters used zeros in
-unused numeric columns. The new construction keys review, group **and** number,
-logs all exclusions, and screens repeated study labels and invalid inputs.
+See [the current check-closure report](paper/CHECK_CLOSURE_2026-12-05.md).
+The [earlier repair record](paper/SCIENTIFIC_REPAIR_REPORT.md) is retained as history.
+Current evidence is under `validation/2026-12-05-source-checks/`; older validation
+files describe earlier diagnostic runs rather than the proposed manuscript cohort.
 
-The original review's effect measure and model are not fully encoded in these
-inputs. A common OR/MD comparison cannot establish how many published Cochrane
-conclusions would change. The old clinical MID claims and reproduction-status
-associations are withheld. Bayesian analysis is outside the repaired analysis
-because outcome-specific prior scales have not been justified.
+## Proposed manuscript scope
 
-See [the repair report](paper/SCIENTIFIC_REPAIR_REPORT.md) for completed checks,
-actual rerun results and remaining requirements. No submission-ready manuscript
-is claimed. Historical content is retained under `paper/archive/2026-12-05/`.
+A reproducible, descriptive comparison of variance-estimator and confidence-interval
+choices using Cochrane-derived binary study inputs. The main cohort contains
+4,014 analyses from 419 Cochrane CD identifiers. Every eligible overall row agrees,
+within its export precision, with exactly one OR/RR formula for the displayed point
+and 95% interval. There are 306 OR-compatible and 3,708 RR-compatible analyses.
 
-## Canonical reanalysis
+Effects/variances are reconstructed in the compatible family from the exported
+arm data. Fractional effective counts are not automatically treated as data errors;
+Cochrane authors may have adjusted them. Analyses with design-footnote flags are
+excluded from the primary cohort and retained in a sensitivity cohort. Repeated
+overall study labels are excluded. Highest available numeric publication suffixes
+are selected, and subgroup-only rows do not enter overall pooling.
 
-Python >=3.11, `metafor` 4.8-0 and `jsonlite` are required. The recorded diagnostic
-run uses R 4.5.0; the older `renv.lock` requests R 4.5.2 and jsonlite 2.0.0.
-The exact diagnostic session and package versions are recorded with the outputs;
-replay in the lockfile environment remains a release requirement.
+This is a study of method sensitivity in a fixed convenience corpus. It does not
+reproduce the original published pooled analyses or establish how many original
+clinical conclusions are wrong. No clinical MID, first-ever, largest-study,
+method-superiority or population-prevalence claim is made. Prior empirical
+comparisons are discussed in the closure report; the contribution is a transparent
+replication/extension, including explicit interval-rule and audit sensitivities.
+
+## Results and numerical validation
+
+Fourteen REML fits remain unavailable, leaving 4,000 comparable primary analyses.
+Against a newly computed inverse-variance DL/Wald baseline:
+
+| Procedure | CI/null classification changes |
+|---|---:|
+| REML/Wald | 66/4,000 (1.65%) |
+| REML with unmodified HKSJ | 596/4,000 (14.90%) |
+| REML with modified HKSJ variance floor | 647/4,000 (16.18%) |
+| Conditional sensitivity rule | 218/4,000 (5.45%) |
+
+Directed transitions, missing-result bounds, k>=3, one-analysis-per-review and
+label-linked-review sensitivity results are reported in the evidence tables.
+Primary proportions are descriptive. Bootstrap intervals are exploratory
+resampling summaries and do not establish prevalence across Cochrane.
+
+The independent Python implementation checks **all 4,086 compatible analyses**,
+including those outside the narrower primary cohort: 4,086 successful DL fits and
+16,288 converged REML-derived results agree within the declared tolerances. Failed
+fits are retained explicitly. The full local suite and CI results are documented
+with the current evidence and pull request.
+
+A full check exposed one REML likelihood-basin discrepancy. The R runner now checks
+a broad likelihood profile and refits from an additional starting value when a
+better basin is found. This remains REML, not a fallback to another estimator.
+The case has a regression test and passes the independent optimizer check.
+
+## Reproduce
+
+Python >=3.11, R with `metafor` 4.8-0 and `jsonlite` are required. The recorded
+local environment uses R 4.5.0; `renv.lock` requests R 4.5.2. Exact sessions and
+input/code/output hashes accompany the evidence.
 
 ```bash
 pip install -e '.[dev]'
 git clone https://github.com/mahmood726-cyber/Pairwise70.git external/Pairwise70
 git -C external/Pairwise70 checkout c9115b3acde1a0c4df2834de3b57ce1f74322f85
-python analysis/05_audited_reanalysis.py --data-dir external/Pairwise70/data --out-dir outputs/audit_2026-12-05_final
-python scripts/independent_numeric_check.py outputs/audit_2026-12-05_final
+python analysis/06_complete_scientific_checks.py --data-dir external/Pairwise70/data --out-dir outputs/source_checks
+python scripts/replay_source_effects.py outputs/source_checks --verify-only
 pytest -q
 ```
 
-The canonical analysis does not require MetaAudit or reproduction-status labels.
-Older `analysis/01`–`04` scripts and the legacy loader are retained for historical
-inspection; the compatibility loader now delegates to the corrected corpus construction. They are
-not the release path for the repaired study.
+`--audit-only` builds the source/eligibility ledgers without fitting models.
+Without `--verify-only`, the replay script refits the same hash-verified numeric
+inputs, then runs the full independent numerical check. It cannot silently change
+the cohort during an optimizer repair. Optional `--settings-dir` inventories
+companion settings CSVs; locating them is not itself a completed semantic join.
 
-Outputs contain a SHA-256 corpus manifest, per-analysis exclusions, per-row effect
-inputs, method results and failures, directed significance transitions, diagnostic
-review-cluster bootstrap intervals (10,000 replicates, fixed seed), exact software
-session information, and an unsigned source-check queue. Repeated trial use across
-reviews is not resolved by clustering on review alone. The convenience sample
-does not support prevalence estimates for all Cochrane reviews.
+R subprocesses use `--vanilla`. With renv, expose restored library paths through
+`R_LIBS_USER`; both CI workflows do this explicitly. The earlier library-path CI
+failure remains in Actions history.
 
-## Explicit methods
+## Procedures
 
-All comparisons use identical constructed study inputs within an analysis:
+All procedures use the same study inputs within an analysis:
 
 - `DL`: DerSimonian–Laird heterogeneity, normal/Wald 95% CI.
 - `REML_only`: REML heterogeneity, normal/Wald 95% CI.
-- `REML_HKSJ`: REML, unmodified HKSJ, t critical value with k−1 df.
-- `REML_HKSJ_PI`: historical label for REML with modified HKSJ variance factor
-  max(1,q), where q=sum(w*(yi−mean)^2)/(k−1). It is a sensitivity variant.
-- `REML_guidance`: exploratory rule selecting unmodified HKSJ if k>2 and estimated
-  tau²>0, and Wald otherwise. This operationalises a prompt described in current
-  Cochrane guidance; it does not reproduce an automatic RevMan default or every
-  option in RevMan.
+- `REML_HKSJ`: REML and unmodified HKSJ, t critical value with k−1 df.
+- `REML_HKSJ_PI`: historical label for modified HKSJ using max(1,q), where
+  q=sum(w*(yi−mean)^2)/(k−1). This is an explicitly conservative sensitivity variant.
+- `REML_guidance`: sensitivity using unmodified HKSJ if k>2 and estimated tau²>0,
+  otherwise Wald. It operationalises a prompt in Cochrane guidance and is not an
+  exact RevMan emulator or an automatic RevMan default.
 
-Prediction intervals are reported for k>=3 with the same multiplier and pooled
-variance as the corresponding CI. PI availability is a reporting choice, not a
-claim of reliable coverage for very small k. A significance transition is a
-change in whether a 95% CI includes zero, not proof of error or clinical reversal.
+Prediction intervals for k>=3 use the selected CI multiplier and pooled variance.
+Their calculation does not prove reliable coverage for very small k. Bayesian
+comparisons and continuous-outcome clinical interpretation are outside this scope.
 
-References: [Cochrane Handbook, chapter 10](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10),
-[metafor rma documentation](https://wviechtb.github.io/metafor/reference/rma.uni.html).
+## Historical code and documents
 
-## Licence
+`analysis/05_audited_reanalysis.py` retains the earlier common-OR/MD diagnostic
+construction. The compatibility loader now uses corrected comparison identifiers
+and overall-row applicability. Older `analysis/01`–`04`, drafts and dashboards
+are retained for traceability, not as the proposed article's release path.
 
-MIT for the code; see LICENSE. Record and verify the source corpus's provenance
-and applicable reuse terms before any archival release. No DOI is asserted.
-
-The repaired REML fit uses an absolute Fisher-scoring threshold of 1e-10 and up
-to 1,000 iterations. The constrained tau²=0 boundary is checked against the fitted
-restricted likelihood and the likelihood score at zero; only floating-point
-roundoff is allowed in that comparison. This avoids using optimizer residue as
-observed heterogeneity in the conditional sensitivity rule. All inference variants
-share the same fitted REML model within an analysis.
-
-R subprocesses use `--vanilla`. When using a restored renv library, expose its
-library paths through `R_LIBS_USER` before invoking Python; the CI workflows do
-this explicitly. Restoring renv alone does not make project libraries visible to
-a profile-free subprocess. Preflight tests use the same profile-free startup.
+The analysis-plan amendments follow initial results and are not prospectively
+registered. No DOI or independent human sign-off is asserted. Code is MIT; see
+LICENSE. Source documentation and reuse context are linked in the closure report.

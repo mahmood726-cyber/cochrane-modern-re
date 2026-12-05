@@ -178,8 +178,34 @@ def test_subgroup_only_rows_cannot_enter_screened_overall_cohort(tmp_path, monke
     )
     monkeypatch.setattr("src.corpus_audit.pyreadr.read_r", lambda _: {"data": frame})
     mas, audit, rows, _ = audit_corpus(tmp_path)
-    assert len(mas) == 1  # broad diagnostic inputs are still accounted for
+    assert len(mas) == 0  # only one overall row remains: no overall meta-analysis
     assert len(rows) == 2
     assert not audit.screened.iloc[0]
     assert audit.non_overall_rows.iloc[0] == 1
-    assert "subgroup_only_or_unknown_applicability" in audit.reason.iloc[0]
+    assert "fewer_than_two_valid_rows" in audit.reason.iloc[0]
+
+
+def test_overall_combined_rows_supersede_subgroup_only_rows(tmp_path, monkeypatch):
+    (tmp_path / "review.rda").write_bytes(b"fixture")
+    frame = pd.DataFrame(
+        {
+            "Analysis.group": [1] * 3,
+            "Analysis.number": [1] * 3,
+            "Study": ["a", "a", "b"],
+            "Applicability": ["SUBGROUP_ONLY", "OVERALL_ONLY", "SUBGROUP_AND_OVERALL"],
+            "Experimental.cases": [19, 1, 2],
+            "Experimental.N": [20] * 3,
+            "Control.cases": [1, 3, 4],
+            "Control.N": [20] * 3,
+        }
+    )
+    monkeypatch.setattr("src.corpus_audit.pyreadr.read_r", lambda _: {"data": frame})
+    mas, audit, rows, _ = audit_corpus(tmp_path)
+    assert len(mas) == 1 and mas[0].k == 2 and mas[0].studies[0].yi < 0
+    assert audit.screened.iloc[0]
+    assert audit.duplicate_study_labels.iloc[0] == 0
+    assert rows.valid.tolist() == [False, True, True]
+    frame = frame.drop(columns="Applicability")
+    _, audit, _, _ = audit_corpus(tmp_path)
+    assert audit.non_overall_rows.iloc[0] == 0
+    assert audit.duplicate_study_labels.iloc[0] == 1

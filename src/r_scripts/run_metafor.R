@@ -30,6 +30,25 @@ fit_model <- function(yi,vi,method) {
  if (fit$tau2>0 && score0<=0 && nll(0)<=nll(fit$tau2)+roundoff) {
    fit <- tryCatch(rma(yi=yi,vi=vi,method="REML",test="z",tau2=0),error=function(e) NULL)
  }
+ # Check a wide profile grid for a better likelihood basin before accepting
+ # the Fisher-scoring solution. If needed, refit from the best grid value.
+ # This is a multistart REML fit, never a fallback to a different estimator.
+ upper <- max(median(vi),var(yi),1e-12)*100
+ grid <- c(0,exp(seq(log(median(vi)*1e-8),log(upper),length.out=96)))
+ values <- vapply(grid,nll,numeric(1));values[!is.finite(values)] <- Inf
+ candidate <- which.min(values)
+ audit_tol <- 1e-10*max(1,abs(nll(fit$tau2)))
+ if(values[candidate]+audit_tol<nll(fit$tau2)) {
+   alt_warnings <- character()
+   alt <- tryCatch(withCallingHandlers(
+      rma(yi=yi,vi=vi,method="REML",test="z",
+          control=list(tau2.init=grid[candidate],threshold=1e-10,maxiter=1000)),
+      warning=function(w) {alt_warnings <<- c(alt_warnings,conditionMessage(w));invokeRestart("muffleWarning")}),
+      error=function(e) NULL)
+   if(!is.null(alt) && !any(grepl("local maximum|did not converge|obtain stable results",alt_warnings)) &&
+      nll(alt$tau2)<nll(fit$tau2)) fit <- alt
+   if(values[candidate]+audit_tol<nll(fit$tau2)) return(NULL)
+ }
  fit
 }
 from_fit <- function(one,method,fit,yi,vi) {

@@ -37,6 +37,7 @@ jobs:
             tests/test_preflight.py \
             tests/test_contracts.py \
             tests/test_scientific_audit.py \
+            tests/test_source_checks.py \
             tests/test_flip_classifier.py \
             tests/test_aggregator.py \
             tests/test_dashboard.py \

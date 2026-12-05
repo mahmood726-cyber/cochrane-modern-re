@@ -177,3 +177,37 @@ def test_guidance_zero_heterogeneity_boundary_uses_wald():
     assert guidance.converged and guidance.tau2 == 0.0
     assert guidance.ci_lo == pytest.approx(wald.ci_lo, abs=1e-10)
     assert guidance.ci_hi == pytest.approx(wald.ci_hi, abs=1e-10)
+
+
+def test_reml_multistart_escapes_zero_local_likelihood_maximum():
+    # Realistic heterogeneous variances can give a boundary local maximum.
+    yi = [
+        -0.011428695823622744,
+        0.22844860354390303,
+        -0.03509131981127006,
+        -0.411507422564127,
+        -0.09422455512228012,
+        -0.9007865453381898,
+        -0.26673144345857164,
+        -0.2876820724517809,
+        1.3862943611198906,
+        1.7808303986958647,
+        -0.10682537179284635,
+    ]
+    vi = [
+        1.9885710553814,
+        0.2143898457728245,
+        0.26313628899835795,
+        0.3178219370990455,
+        0.015373686493609401,
+        0.6802884615384616,
+        0.05116784419255486,
+        0.511904761904762,
+        0.15865384615384617,
+        2.633938525242873,
+        0.011401015356516204,
+    ]
+    ma = _build_ma("multimodal_profile", yi, vi)
+    fitted = run_batch(method="REML_only", effect_scale="logOR", mas=[ma])[0]
+    assert fitted.converged
+    assert fitted.tau2 == pytest.approx(0.1314269379, rel=1e-5)
