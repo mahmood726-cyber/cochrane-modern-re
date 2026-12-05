@@ -1,123 +1,79 @@
 # cochrane-modern-re
 
-Reference implementation + demonstrator paper: four random-effects methods — **DerSimonian-Laird** (RevMan baseline), **REML-only** (ablation), **REML+HKSJ+PI** (modern frequentist), and **`bayesmeta`** half-normal (Bayesian) — applied to the 7,545 pairwise Cochrane meta-analyses in the Pairwise70 corpus. Paper target: *Research Synthesis Methods*.
+**Unpublished working study — scientific repair in progress (5 December 2026).**
+The author confirmed it is unpublished. Website publication metadata must not be
+used as evidence of publication. The historical draft and 8.2% headline are
+withdrawn from active reporting pending a rebuilt analysis and source validation.
 
-## Status
+## Why the original results cannot be reused
 
-**v0.1.0-dev** on branch `feat/v0.1-implementation`. Not yet released. Analytical pipeline complete; full-corpus run in progress.
+The old loader grouped by `Analysis.number` alone. In this corpus the number can
+restart under `Analysis.group`, so distinct comparisons were merged. It also
+identified data types from nonmissing fields even where exporters used zeros in
+unused numeric columns. The new construction keys review, group **and** number,
+logs all exclusions, and screens repeated study labels and invalid inputs.
 
-### Full-corpus results (DL → REML+HKSJ+PI, 6,386 MAs from 582 Cochrane reviews)
+The original review's effect measure and model are not fully encoded in these
+inputs. A common OR/MD comparison cannot establish how many published Cochrane
+conclusions would change. The old clinical MID claims and reproduction-status
+associations are withheld. Bayesian analysis is outside the repaired analysis
+because outcome-specific prior scales have not been justified.
 
-| Tier | Rate | n |
-|---|---|---|
-| 1 — Significance flip | **8.2%** | 514 / 6,305 comparable |
-| 2 — Direction flip | 0.6% | 36 / 6,305 |
-| 3 — Clinically-important flip (MID-available subset) | 3.9% | 27 / 688 |
+See [the repair report](paper/SCIENTIFIC_REPAIR_REPORT.md) for completed checks,
+actual rerun results and remaining requirements. No submission-ready manuscript
+is claimed. Historical content is retained under `paper/archive/2026-12-05/`.
 
-### Non-reproducible subset (680 MAs) — 2× more method-sensitive
+## Canonical reanalysis
 
-| Tier | Rate | n |
-|---|---|---|
-| 1 — Significance flip | **15.7%** | 106 / 675 comparable |
-| 2 — Direction flip | 1.3% | 9 / 675 |
-| 3 — Clinically-important flip | 1.6% | 1 / 61 |
-
-Clean stratum gradient (supports DL small-k bias theory):
-
-| Stratum | n | Tier-1 flip rate |
-|---|---|---|
-| continuous, k<5 | 163 | 23.3% |
-| continuous, 5≤k<10 | 110 | 21.8% |
-| binary, k<5 | 86 | 17.4% |
-| continuous, 10≤k<20 | 72 | 16.7% |
-| binary, 5≤k<10 | 61 | 13.1% |
-| binary, 10≤k<20 | 43 | 7.0% |
-| binary, k≥20 | 57 | 1.8% |
-
-## Reproduce
-
-Prereqs: Python ≥ 3.11, R 4.5.2, access to the Pairwise70 corpus (via [MetaAudit](https://github.com/mahmood726-cyber/MetaAudit)) and the [repro-floor-atlas](https://github.com/mahmood726-cyber/repro-floor-atlas) output.
+Python >=3.11, `metafor` 4.8-0 and `jsonlite` are required. The recorded diagnostic
+run uses R 4.5.0; the older `renv.lock` requests R 4.5.2 and jsonlite 2.0.0.
+The exact diagnostic session and package versions are recorded with the outputs;
+replay in the lockfile environment remains a release requirement.
 
 ```bash
-# Copy the template and edit your local paths
-cp src/paths_local.example.py src/paths_local.py
-# edit to point at your Pairwise70 / MetaAudit / repro-floor-atlas
-
-# Verify environment
-python scripts/prereq_check.py
-
-# Install
-pip install -e ".[dev]"
-Rscript install_r_deps.R
-
-# Test (should report 92 passed)
-python -m pytest
-
-# Run the non-reproducible subset (fast — ~20 min without bayesmeta)
-python analysis/01_run_methods.py --subset non_reproducible --skip-bayes --out outputs/nr_method_results.parquet
-python analysis/02_classify_flips.py --method-results outputs/nr_method_results.parquet --out outputs/nr_flips.parquet
-python analysis/03_aggregate.py --flips outputs/nr_flips.parquet --out-dir outputs/nr --tables-dir paper/tables/non_reproducible
-python analysis/04_build_dashboard.py --agg-dir outputs/nr --out docs/non_reproducible_index.html --version 0.1.0-nr
-
-# Validate against independent metafor reference at 1e-6
-python -m src.validation
+pip install -e '.[dev]'
+git clone https://github.com/mahmood726-cyber/Pairwise70.git external/Pairwise70
+git -C external/Pairwise70 checkout c9115b3acde1a0c4df2834de3b57ce1f74322f85
+python analysis/05_audited_reanalysis.py --data-dir external/Pairwise70/data
+python scripts/independent_numeric_check.py outputs/audit_2026-12-05
+pytest -q
 ```
 
-Docker (when v0.1.0 is tagged):
-```bash
-docker build -t cochrane-modern-re .
-docker run --rm -v $(pwd):/work cochrane-modern-re python -m pytest
-```
+The canonical analysis does not require MetaAudit or reproduction-status labels.
+Older `analysis/01`–`04` scripts and the legacy loader are retained for historical
+inspection; the loader now refuses inputs that cross comparison groups. They are
+not the release path for the repaired study.
 
-## Documents
+Outputs contain a SHA-256 corpus manifest, per-analysis exclusions, per-row effect
+inputs, method results and failures, directed significance transitions, diagnostic
+review-cluster bootstrap intervals (10,000 replicates, fixed seed), exact software
+session information, and an unsigned source-check queue. Repeated trial use across
+reviews is not resolved by clustering on review alone. The convenience sample
+does not support prevalence estimates for all Cochrane reviews.
 
-- **Spec:** `docs/superpowers/specs/2026-04-21-cochrane-modern-re-design.md`
-- **Implementation plan:** `docs/superpowers/plans/2026-04-21-cochrane-modern-re.md`
-- **Paper skeleton:** `paper/manuscript.md`
-- **Changelog:** `CHANGELOG.md`
+## Explicit methods
 
-## Methods overview
+All comparisons use identical constructed study inputs within an analysis:
 
-### HKSJ Q/(k−1) floor
+- `DL`: DerSimonian–Laird heterogeneity, normal/Wald 95% CI.
+- `REML_only`: REML heterogeneity, normal/Wald 95% CI.
+- `REML_HKSJ`: REML, unmodified HKSJ, t critical value with k−1 df.
+- `REML_HKSJ_PI`: historical label for REML with modified HKSJ variance factor
+  max(1,q), where q=sum(w*(yi−mean)^2)/(k−1). It is a sensitivity variant.
+- `REML_guidance`: exploratory rule selecting unmodified HKSJ if k>2 and estimated
+  tau²>0, and Wald otherwise. This operationalises a prompt described in current
+  Cochrane guidance; it does not reproduce an automatic RevMan default or every
+  option in RevMan.
 
-`metafor::rma(..., test="knha")` applies the Hartung-Knapp-Sidik-Jonkman adjustment directly without the [IntHout et al. 2014](https://doi.org/10.1186/1471-2288-14-25) Q/(k−1) floor. Without the floor, HKSJ can spuriously *narrow* the CI below the REML+Wald reference when studies are near-homogeneous. We enforce the floor in `src/r_scripts/run_metafor.R` by comparing the HKSJ SE against the REML+Wald SE and taking the larger, then reconstructing the CI with the *t*_{k−1} critical value.
+Prediction intervals are reported for k>=3 with the same multiplier and pooled
+variance as the corresponding CI. PI availability is a reporting choice, not a
+claim of reliable coverage for very small k. A significance transition is a
+change in whether a 95% CI includes zero, not proof of error or clinical reversal.
 
-### Prediction-interval coherence and Bayesian diagnostics
-
-The explicitly floored HKSJ pooled standard error is now propagated into
-the prediction interval. In particular, when estimated heterogeneity is zero
-the prediction interval matches the adjusted confidence interval, rather
-than being spuriously narrower.
-
-`bayesmeta` uses deterministic numerical integration, not MCMC, so `rhat`
-and `ess` are null (not applicable). Older downstream outputs using
-prediction intervals or these diagnostics must be regenerated.
-
-### Tier 3 — scale-aware MID flip
-
-For ratio outcomes (logRR/logOR/logHR) the MID comparison is on the natural scale after back-transform: `|exp(est_baseline) − exp(est_comparator)| > MID`. For continuous outcomes (SMD/MD/GIV) the comparison is direct. MID values in `data/mid_lookup.yaml` specify `{mid, scale, source}`.
-
-### Independent validation
-
-`src/validation.py` + `scripts/validation_reference.R` run DL and REML-only through a second, deliberately-differently-written path and assert 1e-6 agreement with the main wrapper. HKSJ is excluded because our wrapper floors while raw metafor doesn't; HKSJ correctness is validated behaviourally in `tests/test_methods.py::test_hksj_floor_prevents_narrowing_below_dl`.
-
-## Related projects
-
-- [`repro-floor-atlas`](https://github.com/mahmood726-cyber/repro-floor-atlas) — numerical reproduction-floor primitive providing the `atlas.csv` input used here.
-- [`MetaAudit`](https://github.com/mahmood726-cyber/MetaAudit) — `.rda` loader + eleven pre-specified detectors for meta-analysis integrity.
-
-After v0.1.0 publication, this project will be folded into `repro-floor-atlas/modern_re/` as part of repro-floor-atlas v0.2.0. The Zenodo-archived tag remains the canonical citation.
+References: [Cochrane Handbook, chapter 10](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10),
+[metafor rma documentation](https://wviechtb.github.io/metafor/reference/rma.uni.html).
 
 ## Licence
 
-MIT — see `LICENSE`.
-
-## Citation
-
-Once v0.1.0 is released, cite as:
-
-> Ahmad M. (2026). cochrane-modern-re v0.1.0. Zenodo. [DOI TBC]
-
-And the companion paper:
-
-> Ahmad M. (2026). Modern random-effects methods change the significance judgement of Cochrane pairwise meta-analyses in 8.2% of cases. *Synthēsis*. https://synthesis-medicine.org/index.php/journal/article/view/cochrane-modern-re (DOI not yet registered)
+MIT for the code; see LICENSE. Record and verify the source corpus's provenance
+and applicable reuse terms before any archival release. No DOI is asserted.

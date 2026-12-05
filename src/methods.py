@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import shutil
 import subprocess
 from collections.abc import Sequence
@@ -21,7 +22,7 @@ SRC_DIR = Path(__file__).resolve().parent
 R_SCRIPTS = SRC_DIR / "r_scripts"
 BATCH_TIMEOUT_SEC = 600  # 10 min per batch hard cap
 
-DeterministicMethod = Literal["DL", "REML_only", "REML_HKSJ_PI"]
+DeterministicMethod = Literal["DL", "REML_only", "REML_HKSJ", "REML_HKSJ_PI", "REML_guidance"]
 
 # Tau prior half-normal scale — 0.5 for log-scale outcomes, 1.0 for SMD/MD/GIV.
 # Per spec §2.2. Override via run_bayesmeta(tau_prior_scale=...).
@@ -43,8 +44,8 @@ def _find_rscript() -> str:
 
 def _call_r(script: Path, payload: dict) -> list[dict]:
     proc = subprocess.run(
-        [_find_rscript(), str(script)],
-        input=json.dumps(payload),
+        [_find_rscript(), "--vanilla", str(script)],
+        input=json.dumps(payload, allow_nan=False),
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -65,6 +66,14 @@ def _call_r(script: Path, payload: dict) -> list[dict]:
 
 
 def _batch_payload(mas: Sequence[MA]) -> list[dict]:
+    if len({m.ma_id for m in mas}) != len(mas):
+        raise ValueError("duplicate ma_id in method input")
+    for m in mas:
+        if m.k != len(m.studies):
+            raise ValueError(f"{m.ma_id}: k does not match study count")
+        if any(not math.isfinite(s.yi) or not math.isfinite(s.vi) or s.vi <= 0
+               for s in m.studies):
+            raise ValueError(f"{m.ma_id}: non-finite effect or invalid variance")
     return [
         {
             "ma_id": m.ma_id,
@@ -87,12 +96,19 @@ def run_batch(
     """
     if not mas:
         return []
+    if any(m.effect_scale != effect_scale for m in mas):
+        raise ValueError("mixed effect scales in method batch")
     payload = {
         "method": method,
         "effect_scale": effect_scale,
         "batch": _batch_payload(mas),
     }
     raw = _call_r(R_SCRIPTS / "run_metafor.R", payload)
+    expected = {m.ma_id for m in mas}
+    if len(raw) != len(mas) or {r["ma_id"] for r in raw} != expected:
+        raise RuntimeError("R result identifiers/cardinality do not match input")
+    if any(type(r["converged"]) is not bool for r in raw):
+        raise RuntimeError("R convergence field must be a JSON boolean")
     return [_to_metafor_result(r, method) for r in raw]
 
 

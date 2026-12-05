@@ -1,42 +1,27 @@
-# data/
+# Inputs and provenance
 
-## External data sources (not committed)
+The canonical reanalysis reads `.rda` files from a pinned Pairwise70 checkout:
+`mahmood726-cyber/Pairwise70@c9115b3acde1a0c4df2834de3b57ce1f74322f85`.
+There are 595 files in that checkout. Each file is hashed into the run manifest.
 
-This project consumes three external data sources. None are redistributed in this repo.
+The analysis key is **(review filename, Analysis.group, Analysis.number)**.
+`Analysis.number` alone is not unique within a review. The new code does not
+rely on MetaAudit's historical grouping or any reproduction-status classification.
+Unused input columns sometimes contain zero placeholders. The type screen uses
+positive event counts or positive SDs; ambiguous cases are logged, not guessed.
+This is an audit heuristic requiring source confirmation, not validated metadata.
 
-### 1. Pairwise70 `.rda` corpus
+Binary data are deliberately reconstructed as common log odds ratios. A .5
+continuity correction is added to all four cells of a study with any zero cell.
+Both-zero and both-all-event studies are uninformative for this OR construction
+and excluded. Continuous data are reconstructed as mean differences and remain
+exploratory until common units and compatible designs are verified. GIV inputs
+have unknown scale and are included only in the broad diagnostic cohort.
 
-- **What:** Study-level Cochrane meta-analysis data. ~1,000 `.rda` files covering 7,545 meta-analyses across 595 reviews.
-- **How to access:** Set `PAIRWISE70_DIR` env var, OR copy `src/paths_local.example.py` to `src/paths_local.py` and edit in your local path.
-- **Format:** R `.rda` files per review. Each contains one or more `AnalysisGroup` DataFrames with per-study columns:
-  - binary: `Experimental.cases`, `Experimental.N`, `Control.cases`, `Control.N`
-  - continuous: `Experimental.mean`, `Experimental.SD`, `Experimental.N`, `Control.mean`, `Control.SD`, `Control.N`
-  - GIV: `GIV.Mean`, `GIV.SE`
-- **Access pattern:** via `metaaudit.loader.load_all_reviews()`.
+The screened cohorts exclude analyses with invalid or uninformative rows, repeated
+or missing study labels, mixed input signals, unverified GIV scales, or fewer than
+two usable rows. Repeated labels are not allegations of error: multiple arms and
+subgroups can be legitimate, but their dependence needs a design-aware analysis.
 
-### 2. MetaAudit package
-
-- **What:** Python package providing the `.rda` loader and recompute logic.
-- **How to access:** Set `METAAUDIT_DIR` env var, OR edit `src/paths_local.py`.
-- **Note:** MetaAudit lacks PyPI packaging; loaded via sys.path insertion (see `src/loaders.py`).
-
-### 3. repro-floor-atlas output
-
-- **What:** Per-MA reproducibility status (reproducible vs non-reproducible at |Δ|>0.005 under RevMan DL replay).
-- **How to access:** Set `REPRO_FLOOR_ATLAS_DIR` env var, OR edit `src/paths_local.py`. Loader reads `$REPRO_FLOOR_ATLAS_DIR/outputs/atlas.csv`.
-
-## Committed files
-
-- `mid_lookup.yaml` — MID (Minimal Important Difference) table for Tier 3 flip classification. 15 outcomes + SMD fallback.
-
-## Path resolution
-
-1. Env var wins if set.
-2. Otherwise `src/paths_local.py` (gitignored) is consulted.
-3. Otherwise fail closed with remediation message.
-
-Run `python scripts/prereq_check.py` to verify.
-
-## Deviation from v0.1 spec
-
-The v0.1 spec (`docs/superpowers/specs/2026-04-21-cochrane-modern-re-design.md`) assumed a pre-built `pairwise70_cache/` directory. Investigation at Task 0.3 found that no such cache exists — `repro-floor-atlas` accesses `.rda` files directly via MetaAudit's loader. This project adopts the same pattern. Spec §4.1 and plan §2 loader task should be read as "loads via MetaAudit from `PAIRWISE70_DIR`" rather than "reads pairwise70_cache parquet".
+`mid_lookup.yaml` is empty: no clinical threshold is validated. Original values
+and their unsupported citations are preserved in the historical archive for audit.

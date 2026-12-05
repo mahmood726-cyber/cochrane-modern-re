@@ -154,7 +154,9 @@ def _studies_from_inputs(ma_inputs) -> list[Study] | None:
     else:
         return None
 
-    valid = ~(np.isnan(yi) | np.isnan(vi) | (vi <= 0))
+    valid = np.isfinite(yi) & np.isfinite(vi) & (vi > 0)
+    if ma_inputs.data_type == "giv":
+        valid &= np.isfinite(ma_inputs.giv.se) & (ma_inputs.giv.se > 0)
     yi = yi[valid]
     vi = vi[valid]
     if len(yi) < 2:
@@ -206,6 +208,13 @@ def iter_mas_with_log(
                     f"dataset_integrity_error: duplicate ma_id '{ma_id}' in {pairwise70_dir}"
                 )
             seen_ids.add(ma_id)
+
+            if ("Analysis.group" in ag.df and
+                    ag.df["Analysis.group"].nunique(dropna=False) > 1):
+                raise LoaderError(
+                    f"{ma_id}: legacy grouping combines multiple comparison groups; "
+                    "use analysis/05_audited_reanalysis.py, which keys group AND number"
+                )
 
             # Inline the per-analysis conversion (bypasses repro-floor-atlas
             # which has its own loader but pulls in unrelated deps).

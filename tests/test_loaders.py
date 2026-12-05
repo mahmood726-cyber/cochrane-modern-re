@@ -82,13 +82,12 @@ def test_studies_from_inputs_drops_invalid_variance() -> None:
         binary=None, continuous=None,
         giv=SimpleNamespace(
             yi=np.array([0.30, 0.25, np.nan]),
-            se=np.array([0.10, -0.05, 0.11]),  # -0.05 → vi = 0.0025 (positive!)
+            se=np.array([0.10, -0.05, 0.11]),  # invalid SE must be rejected before squaring
         ),
     )
-    # Actually -0.05 squared is positive, so vi stays valid; the NaN yi gets dropped
+    # Negative SE and missing effect leave fewer than two valid rows.
     studies = _studies_from_inputs(inputs)
-    assert studies is not None
-    assert len(studies) == 2  # NaN dropped
+    assert studies is None
 
 
 def test_studies_from_inputs_returns_none_when_fewer_than_2_valid() -> None:

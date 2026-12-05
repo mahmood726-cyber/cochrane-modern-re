@@ -13,7 +13,9 @@ from typing import Literal
 EffectScale = Literal["logRR", "logOR", "logHR", "SMD", "MD", "GIV"]
 OutcomeType = Literal["binary", "continuous", "GIV"]
 ReproStatus = Literal["reproducible", "non_reproducible", "unknown"]
-MethodName = Literal["DL", "REML_only", "REML_HKSJ_PI", "bayesmeta_HN"]
+MethodName = Literal[
+    "DL", "REML_only", "REML_HKSJ", "REML_HKSJ_PI", "REML_guidance", "bayesmeta_HN"
+]
 ReasonCode = Literal[
     "",
     "insufficient_data",

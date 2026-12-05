@@ -4,6 +4,21 @@ All notable changes to `cochrane-modern-re` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2026-12-05 scientific repair — unreleased]
+
+- Treat the manuscript as unpublished, as confirmed by the author.
+- Replace analysis-number-only grouping with review + comparison group + outcome number.
+- Detect exported zero placeholders; audit all files, analyses and numeric rows.
+- Exclude invalid, repeated-label, subgroup-only and ambiguous inputs from screened cohorts.
+- Add raw HKSJ and conditional-guidance sensitivities alongside DL, REML/Wald and modified HKSJ.
+- Validate method identifiers, finite inputs, result cardinality and CI bounds.
+- Disable unvalidated clinical MIDs and reproduction-status associations.
+- Withdraw the old 8.2% headline and archive draft text and tables.
+- Add independent Python numerical checks, review-cluster diagnostic intervals and full-corpus CI.
+- See paper/SCIENTIFIC_REPAIR_REPORT.md for actual evidence and unresolved scientific checks.
+
+## Historical implementation notes (superseded; not current claims)
+
 ## [Unreleased]
 
 ### Added

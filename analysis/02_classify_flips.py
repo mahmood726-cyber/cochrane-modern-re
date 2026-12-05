@@ -71,7 +71,7 @@ def main(method_results: Path, mid: Path, out: Path, max_reviews: int | None) ->
 
     yaml = YAML(typ="safe")
     with mid.open("r", encoding="utf-8") as f:
-        mid_table = yaml.load(f)
+        mid_table = yaml.load(f) or {}
 
     # Need MA metadata (outcome_code, effect_scale) to classify
     mas_by_id = {m.ma_id: m for m in iter_mas_with_log(max_reviews=max_reviews).mas}

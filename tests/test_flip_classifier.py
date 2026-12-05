@@ -88,7 +88,7 @@ def test_tier3_ratio_scale_back_transforms() -> None:
     exp(-0.10)=0.905, exp(-0.20)=0.819. Δ=0.086. MID=0.05. → flip=True."""
     base = _result(estimate=-0.10, ci_lo=-0.20, ci_hi=0.00)
     comp = _result(method="REML_HKSJ_PI", estimate=-0.20, ci_lo=-0.30, ci_hi=-0.10)
-    mid_table = {"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "t"}}
+    mid_table = {"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "synthetic test only", "validated": True, "effect_scale": "logOR"}}
     flip = classify_flip(base, comp, effect_scale="logOR",
                          outcome_code="all_cause_mortality", mid_table=mid_table)
     assert flip.tier3_mid_flip is True
@@ -98,7 +98,7 @@ def test_tier3_ratio_below_mid() -> None:
     """exp(-0.10)=0.905, exp(-0.11)=0.896. Δ=0.009. MID=0.05. → no flip."""
     base = _result(estimate=-0.10, ci_lo=-0.20, ci_hi=0.00)
     comp = _result(method="REML_HKSJ_PI", estimate=-0.11, ci_lo=-0.21, ci_hi=-0.01)
-    mid_table = {"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "t"}}
+    mid_table = {"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "synthetic test only", "validated": True, "effect_scale": "logOR"}}
     flip = classify_flip(base, comp, effect_scale="logOR",
                          outcome_code="all_cause_mortality", mid_table=mid_table)
     assert flip.tier3_mid_flip is False
@@ -108,7 +108,7 @@ def test_tier3_continuous_direct_compare() -> None:
     """SMD direct comparison (no back-transform). |0.45-0.20|=0.25 > MID=0.2 → flip."""
     base = _result(estimate=0.20, ci_lo=0.05, ci_hi=0.35)
     comp = _result(method="REML_HKSJ_PI", estimate=0.45, ci_lo=0.30, ci_hi=0.60)
-    mid_table = {"sf36_pcs": {"mid": 0.2, "scale": "sd_units", "source": "t"}}
+    mid_table = {"sf36_pcs": {"mid": 0.2, "scale": "sd_units", "source": "synthetic test only", "validated": True, "effect_scale": "SMD"}}
     flip = classify_flip(base, comp, effect_scale="SMD",
                          outcome_code="sf36_pcs", mid_table=mid_table)
     assert flip.tier3_mid_flip is True
@@ -117,7 +117,7 @@ def test_tier3_continuous_direct_compare() -> None:
 def test_tier3_continuous_below_mid() -> None:
     base = _result(estimate=0.20, ci_lo=0.05, ci_hi=0.35)
     comp = _result(method="REML_HKSJ_PI", estimate=0.25, ci_lo=0.10, ci_hi=0.40)
-    mid_table = {"sf36_pcs": {"mid": 0.2, "scale": "sd_units", "source": "t"}}
+    mid_table = {"sf36_pcs": {"mid": 0.2, "scale": "sd_units", "source": "synthetic test only", "validated": True, "effect_scale": "SMD"}}
     flip = classify_flip(base, comp, effect_scale="SMD",
                          outcome_code="sf36_pcs", mid_table=mid_table)
     assert flip.tier3_mid_flip is False
@@ -138,7 +138,7 @@ def test_baseline_unconverged_comparison_unavailable() -> None:
     comp = _result(method="REML_HKSJ_PI", estimate=-0.15, ci_lo=-0.25, ci_hi=-0.05)
     flip = classify_flip(base, comp, effect_scale="logOR",
                          outcome_code="all_cause_mortality",
-                         mid_table={"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "t"}})
+                         mid_table={"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "synthetic test only", "validated": True, "effect_scale": "logOR"}})
     assert flip.reason_code == "comparison_unavailable"
     assert flip.tier1_sig_flip is None
     assert flip.tier2_direction_flip is None
@@ -150,7 +150,7 @@ def test_comparator_unconverged_all_na() -> None:
     comp = _result(method="bayesmeta_HN", estimate=None, ci_lo=None, ci_hi=None, converged=False)
     flip = classify_flip(base, comp, effect_scale="logOR",
                          outcome_code="all_cause_mortality",
-                         mid_table={"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "t"}})
+                         mid_table={"all_cause_mortality": {"mid": 0.05, "scale": "natural", "source": "synthetic test only", "validated": True, "effect_scale": "logOR"}})
     assert flip.reason_code == "comparator_unconverged"
     assert flip.tier1_sig_flip is None
     assert flip.tier2_direction_flip is None
@@ -165,7 +165,7 @@ def test_clinical_flip_without_significance_flip() -> None:
     # Both non-sig (CIs cross 0), but point estimates differ by > MID
     base = _result(estimate=0.02, ci_lo=-0.05, ci_hi=0.09)
     comp = _result(method="REML_HKSJ_PI", estimate=-0.15, ci_lo=-0.30, ci_hi=0.00)
-    mid_table = {"mortality": {"mid": 0.05, "scale": "natural", "source": "t"}}
+    mid_table = {"mortality": {"mid": 0.05, "scale": "natural", "source": "synthetic test only", "validated": True, "effect_scale": "logOR"}}
     flip = classify_flip(base, comp, effect_scale="logOR",
                          outcome_code="mortality", mid_table=mid_table)
     assert flip.tier1_sig_flip is False  # both non-sig (comp CI touches 0)

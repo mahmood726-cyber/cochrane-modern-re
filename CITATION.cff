@@ -9,32 +9,12 @@ authors:
 repository-code: "https://github.com/mahmood726-cyber/cochrane-modern-re"
 url: "https://mahmood726-cyber.github.io/cochrane-modern-re/"
 abstract: >-
-  Reference implementation and demonstrator paper: four random-effects
-  methods (DerSimonian-Laird, REML-only, REML+HKSJ+PI, bayesmeta
-  half-normal) applied to the 7,545 pairwise Cochrane meta-analyses in
-  the Pairwise70 corpus. Quantifies how often switching from RevMan's
-  default RE method changes the statistical significance, direction, or
-  clinical-importance judgement of the pooled effect.
+  Unreleased prepublication scientific repair of common-measure random-effects
+  sensitivity comparisons in a Cochrane-derived corpus. Historical headline
+  percentages are withdrawn pending audited reanalysis and source validation.
 keywords:
   - meta-analysis
-  - Cochrane
   - random-effects
-  - REML
-  - HKSJ
-  - Bayesian
-  - reproducibility
-  - systematic review
+  - numerical validation
 license: MIT
-version: 0.1.0
-date-released: "2026-04-21"
-preferred-citation:
-  type: article
-  authors:
-    - family-names: Ahmad
-      given-names: Mahmood
-  title: >-
-    Modern random-effects methods change the significance judgement of
-    Cochrane pairwise meta-analyses in 8.2% of cases
-  year: 2026
-  journal: "Research Synthesis Methods"
-  notes: "In preparation."
+version: 0.2.0-dev

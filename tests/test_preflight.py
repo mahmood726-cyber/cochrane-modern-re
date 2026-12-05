@@ -103,7 +103,7 @@ def test_mid_yaml_parses_with_schema(mid_lookup_path: Path) -> None:
     with mid_lookup_path.open("r", encoding="utf-8") as f:
         data = yaml.load(f)
     assert isinstance(data, dict), "MID YAML must be a top-level dict"
-    assert len(data) > 0, "MID YAML must have at least one entry"
+    # Empty is the correct configuration until an outcome/scale-specific MID is validated.
     for key, entry in data.items():
         assert isinstance(entry, dict), f"{key}: entry must be a dict"
         assert "mid" in entry, f"{key}: missing 'mid' field"
@@ -113,3 +113,5 @@ def test_mid_yaml_parses_with_schema(mid_lookup_path: Path) -> None:
             f"{key}: scale must be 'natural' or 'sd_units', got {entry['scale']!r}"
         )
         assert "source" in entry, f"{key}: missing 'source' field"
+        assert entry.get("validated") is True
+        assert "effect_scale" in entry
