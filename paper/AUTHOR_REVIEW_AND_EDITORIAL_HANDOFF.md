@@ -17,7 +17,7 @@ The paper's defensible contribution is a reproducible methodological replication
 | Funding and interests | Supply accurate funding, material support and competing-interest declarations, including journal/editorial roles where relevant. The draft does not assume “none.” |
 | Ethics | Confirm the applicable institutional statement for reuse of aggregate published data. The manuscript states the actual data use without inventing an ethics decision or approval number. |
 | AI disclosure | Confirm systems, versions or dates where available, tasks performed and the human checks completed. This draft discloses AI assistance and does not claim human verification that has not occurred. |
-| Dataset acquisition | Add the original acquisition period and selection rationale if known. The direct Cochrane download/extraction workflow is accepted as provenance; re-downloading is not a condition of writing this benchmark. |
+| Dataset acquisition | The author supplied 4 March 2026 as the download date. The manuscript describes packages identified during that download; complete coverage of every available Cochrane package is not asserted from the retained snapshot alone. Re-downloading is not a condition of writing this benchmark. |
 
 ## Independent scientific review
 

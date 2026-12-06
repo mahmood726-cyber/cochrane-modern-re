@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "status": "unpublished author-review manuscript 1.2",
+  "status": "unpublished author-review manuscript 1.3",
   "computational_baseline_commit": "51c5ed9a15f752e40f4d119370fb1cdf6ab6a0fc",
   "source_commit": "c9115b3acde1a0c4df2834de3b57ce1f74322f85",
   "numeric_input_sha256": "ecd7a18b5310f2d2657a745dc71db13f3c28d2d8500489ca5f61032bdf63397a",
@@ -28,13 +28,13 @@
   ],
   "registration": "exploratory amendments; no prospective registration asserted",
   "files_sha256": {
-    "paper/AUTHOR_REVIEW_AND_EDITORIAL_HANDOFF.md": "933b0c5e2a184d475e4a6c5c28ce0da734895b09917869a17314e4417890e9e8",
+    "paper/AUTHOR_REVIEW_AND_EDITORIAL_HANDOFF.md": "63b9135dc77f0ef822fadf2aea9576c682b00cae6d7109b89a3e3bb167e61069",
     "paper/CHECK_CLOSURE_2026-12-05.md": "5203c598feec8c26c92ada47a5693bb42ed267495acab1f5a31389bbef49465c",
     "paper/SCIENTIFIC_REPAIR_REPORT.md": "525e86b60274172ec0d855d33a06b96de6259417b7aed71f3e4e5f3217f5a536",
     "paper/figures/figure_1_cohort_flow.svg": "0d2f4c7f5eb3eb14c8a139f95170ee91539f61c4e58f9c1cb2786fcb42ac6923",
     "paper/figures/figure_2_directed_changes.svg": "bb4feeba68b8f7a235815693f11c89f7d61364a61760112915e10a05564dfaf3",
     "paper/figures/figure_3_interval_widths.svg": "245c3bf83edfe680ba5891a08c215fc0ce3a8d46b3e2e49f86e65777f480d64e",
-    "paper/manuscript.md": "e9da3ad28be5a75fbbc5d2959cda9177b6d3d6835dabaa0621d6fbe9f50ab0ab",
+    "paper/manuscript.md": "9522595f93b1e7f85763662c79fd2feb6dfd8196ad04199703ee72243c942713",
     "paper/supplementary_methods.md": "535e8e1ebc29119c5184b8b9be4f54b8c36b76e4cb52ac72cf5bec551b8c8764",
     "paper/tables/cohort_characteristics.csv": "ceb29b23667be56a56c421b97ab3f0848ff30dbff23cdb01e8e0b985aad983ed",
     "paper/tables/continuous_method_comparisons.csv": "d8297fb2953c3e6e88e6782695236257f035eedd6335f034fa4cbd5b525332da",
@@ -55,7 +55,7 @@
     "scripts/build_publication_assets.py": "852ee192768d2b7ff4aebeacd345775ff5a54b5d338e569b1ab6a904d0e2a6ce",
     "scripts/prepare_manuscript_results.py": "a72a1443381c1b02d7a5b8c7a160ddb61ec9127d9aa6e5e415b35d63efa0c43c",
     "tests/test_manuscript_evidence.py": "c1ce199147dc28e60fda60c449002c2eef288a5c66f36a202419330a78c813de",
-    "paper/AUTHOR_REVISION_LOG.md": "af96a438606a165f6f51f9860be0acc42c6114ffd4c32f3a195d70366c7c5279"
+    "paper/AUTHOR_REVISION_LOG.md": "81343240ea18f24b130c0bb7b94ae275ac58f56ba463fbcfa6882ee89bea09cb"
   },
   "author_revision_1_1": {
     "scope": "author-dictated title and abstract; transcription/punctuation/statistical-term corrections",
@@ -109,5 +109,40 @@
       16
     ],
     "scope_verified": "approved title/abstract preserved except version number; Methods onward unchanged"
+  },
+  "author_revision_1_3": {
+    "scope": "author-dictated opening Methods paragraph; transcription, grammar, dataset identifiers and qualified source-coverage wording",
+    "data_acquisition_date": "2026-03-04",
+    "data_acquisition_date_source": "author dictation, 6 December 2026",
+    "coverage": "data from the Cochrane packages identified during the download; older reviews without downloadable data packages excluded; no complete census asserted",
+    "scientific_calculations_changed": false,
+    "data_and_tables_changed": false,
+    "main_pages": 16,
+    "changed_pages_visually_inspected": [
+      1,
+      3
+    ],
+    "unchanged_pages_pixel_identical_to_previously_inspected_proof": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "author_handoff_pages": 2,
+    "author_handoff_changed_pages_visually_inspected": [
+      1,
+      2
+    ],
+    "scope_verified": "approved title, abstract and Introduction preserved except version number; Methods after the opening paragraph and subsequent manuscript unchanged"
   }
 }
