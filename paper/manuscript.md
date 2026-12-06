@@ -2,7 +2,7 @@
 
 Mahmood Ahmad
 
-Author-review draft 1.5, 6 December 2026. Unpublished methodological research.
+Author-review draft 1.6, 6 December 2026. Unpublished methodological research.
 
 ## Abstract
 
@@ -48,7 +48,7 @@ After this, for each stable CD identifier we retained the highest available nume
 
 For each compatible analysis, unrounded log odds ratios or log risk ratios and their sampling variances were then reconstructed from the exported arm-level counts. If any of these four event/non-event cells was zero, then 0.5 was added to all four cells for the candidate calculation. For the risk ratio, this increases each arm denominator by a total of one. Rows with no events in both arms, or no non-events in both arms, were then not eligible for these OR/RR calculations. Each of the overall rows had to pass compatibility; an incompatible row was not simply dropped to make an analysis eligible. Fractional effective counts were permitted because supplied records may also contain adjustments. However, their presence was not treated as proof of an extraction error or proof that the underlying design adjustment was correct.
 
-The same reconstructed study effects and variances were supplied to every method within an analysis. We did not combine results across different interventions or outcomes into an overall treatment effect. Continuous outcomes, clinical importance thresholds, Bayesian models and one-stage binomial models were outside the present scope.
+The same reconstructed study effects and variances were then supplied to every method within an analysis. Thus we have not combined results across different interventions or outcomes into an overall treatment effect. Continuous outcomes, clinical importance thresholds, Bayesian models and one-stage binomial models were outside the present scope.
 
 ### Heterogeneity and interval procedures
 
@@ -60,15 +60,15 @@ For study effects y_i with variances v_i, inverse-variance weights were w_i = 1/
 4. **REML/modified HKSJ:** the same calculation using max(1, q).
 5. **Conditional HKSJ/Wald:** unmodified HKSJ when k > 2 and the REML τ² estimate was positive, and Wald otherwise.
 
-The two HKSJ procedures implement established formulas.[^modified2] The conditional rule operationalises the Handbook prompt as a deterministic sensitivity analysis; it is not a claim to emulate every RevMan option, user decision or default.[^chapter2] All four REML procedures shared one heterogeneity fit, pooled mean and study inputs. The historical code label `REML_HKSJ_PI` denotes the modified HKSJ procedure; adding a prediction interval does not cause a confidence-interval classification change.
+The two HKSJ procedures themselves implement established formulas.[^modified2] The conditional rule then operationalises the Handbook prompt as a deterministic sensitivity analysis. It does not claim to emulate every RevMan option, user decision or default.[^chapter2] All four REML procedures shared one heterogeneity fit, pooled mean and study inputs. The historical code label `REML_HKSJ_PI` denotes the modified HKSJ procedure. Adding a prediction interval does not cause a confidence-interval classification change.
 
 ### Numerical implementation and validation
 
-Models were fitted in R 4.5.0 with metafor 4.8-0; exact sessions and software locks accompany the evidence.[^metafor] REML used tightened convergence criteria, a boundary likelihood check and a wide profile-grid comparison. If the grid identified a better likelihood basin, the model was refitted from an additional starting value. A fit that remained inconsistent with the profile check or failed the convergence checks was retained as unavailable. No alternative heterogeneity estimator was silently substituted.
+The models were fitted in R 4.5.0 with metafor 4.8-0. The exact sessions and software locks accompany the evidence.[^metafor] REML used tightened convergence criteria, a boundary likelihood check and a wide profile-grid comparison. However, if the grid identified a better likelihood basin, then the model was refitted with an additional starting value. Fits that remained inconsistent with the profile check or failed the convergence checks were retained as unavailable. No alternative heterogeneity estimator was silently substituted.
 
-An independently written Python implementation used closed-form DL calculations and a scaled profile search with scalar optimisation for REML. It checked all 4,086 compatible analyses, including those outside the narrower primary cohort. The recorded comparison covered 4,086 successful DL fits and 16,288 converged REML-derived procedure results. Tolerances were relative and absolute 10^-8 for DL, and relative 10^-6 plus absolute 10^-7 for REML. The complete local software suite recorded 113 passing tests without failures or skips. These computational checks validate implementation agreement, not source-trial validity or statistical coverage.
+We used an independently written Python implementation with closed-form DL calculations and a scaled profile search with scalar optimisation for REML. Using this, we checked all 4,086 compatible analyses, including those outside the narrower primary cohort. The recorded comparison then covered 4,086 successful DL fits and 16,288 converged REML-derived procedure results. The tolerances were relative and absolute 10^-8 for DL, and relative 10^-6 plus absolute 10^-7 for REML. Our complete local software suite recorded 113 passing tests without failures or skips. These computational checks validate implementation agreement but not source-trial validity or statistical coverage.
 
-For this manuscript's additional interval-width and point-estimate summaries, the independent Python equations were replayed on the same hash-verified inputs. R failures remained unavailable. Every stored primary five-procedure classification pattern had to be reproduced before the new summaries were accepted. Thus the supplementary continuous summaries were generated by the independent replay, not represented as a fresh R run.
+For the manuscript's additional interval-width and point-estimate summaries, our independent Python equations were replayed on the same hash-verified inputs. The R failures remained unavailable. Every stored primary five-procedure classification pattern had to be reproduced before the new summaries were accepted. Thus our supplementary continuous summaries were generated by independent replay and not presented as a fresh R run.
 
 ### Outcomes and denominators
 
