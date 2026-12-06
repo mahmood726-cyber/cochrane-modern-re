@@ -2,7 +2,7 @@
 
 Mahmood Ahmad
 
-Author-review draft 1.6, 6 December 2026. Unpublished methodological research.
+Author-review draft 1.7, 6 December 2026. Unpublished methodological research.
 
 ## Abstract
 
@@ -72,27 +72,27 @@ For the manuscript's additional interval-width and point-estimate summaries, our
 
 ### Outcomes and denominators
 
-The primary descriptive outcomes were changes in whether a two-sided 95% interval excluded the null, and changes in interval width. An interval excluded the null if its lower log limit was strictly above zero or its upper log limit was strictly below zero. An interval touching zero included the null. We report both directions of classification change and their common paired denominator. We also report losses among baseline-significant analyses using that explicitly different denominator.
+Our primary descriptive outcomes were changes in whether a two-sided 95% interval excluded the null, as well as changes in interval width. An interval excluded the null if its lower log limit was strictly above zero. It also excluded the null if its upper log limit was strictly below zero. An interval touching zero included the null. We have reported both directions of classification change and their common paired denominator. We have also reported losses among baseline-significant analyses using that explicitly different denominator.
 
-Interval widths were evaluated on the analysis scale, log OR or log RR. Ratios compare procedures within the same analysis; medians and interquartile ranges summarise these dimensionless ratios. A zero-width numerator was retained as zero. A width ratio with a zero denominator was undefined and omitted with its denominator reported. Absolute pooled log-effect differences describe changes in point estimates. These measures do not express clinical importance across unrelated outcomes.
+Interval widths have been evaluated on the analysis scale, log odds ratio or log risk ratio. The ratios compare procedures within the same analysis. Medians and interquartile ranges summarise these dimensionless ratios. A zero-width interval in the numerator was retained as zero. A width ratio with a zero denominator was undefined and was omitted, with the number of available ratios reported. The absolute pooled log-effect differences describe changes in point estimates. These measures in themselves do not express clinical importance across unrelated outcomes.
 
-We examined raw HKSJ intervals with q = 0 as degenerate formula outputs, retained them visibly in the main formula comparison, and repeated classification summaries after excluding their analyses. We did not treat a zero-width HKSJ output as evidence of precise knowledge of an intervention effect.
+We have examined raw HKSJ intervals with q = 0 as degenerate formula outputs. We retained them visibly in the main formula comparison and repeated classification summaries after excluding their analyses. We have not treated a zero-width HKSJ output as evidence of precise knowledge of an intervention effect.
 
 ### Sensitivity analyses and dependence
 
-Cohort sensitivities included all compatible versions and design flags, highest available versions with flags retained, the primary cohort restricted to k ≥ 3, and one eligible analysis per CD identifier selected by ascending SHA-256 hash of its analysis identifier. This deterministic selection did not use a fitted result. We also separated OR- and RR-compatible analyses and two-study versus larger analyses.
+Cohort sensitivities have included all compatible versions and design flags; the highest available versions with flags retained; the primary cohort restricted to k ≥ 3; and one eligible analysis per CD identifier selected by ascending SHA-256 hash of its analysis identifier. This deterministic selection does not use a fitted result. We have also separated OR- and RR-compatible analyses and two-study versus larger analyses.
 
-Primary fractions describe the fixed corpus exactly. Exploratory percentile resampling intervals used 10,000 replicates, seed 20261205, sampling CD identifiers as clusters and calculating the ratio of total changes to total paired analyses in each replicate. An additional sensitivity joined reviews sharing normalised study labels containing a year or trial-registration pattern into connected components. These labels were not independently verified trial identities. The component graph was constructed in the highest-version compatible cohort before restriction to the primary cohort. Component resampling may over-link reviews or miss true shared trials and does not eliminate all dependence. We also report the unweighted mean of within-review change proportions.
+The primary fractions describe the fixed corpus exactly. The exploratory percentile resampling intervals used 10,000 replicates with seed 20261205, sampling CD identifiers as clusters and calculating the ratio of total changes to total paired analyses in each replicate. We also carried out an additional sensitivity that joined reviews sharing normalised study labels containing a year or trial-registration pattern into connected components. These labels were not independently verified trial identities. The component graph was constructed in the highest-version compatible cohort before restriction to the primary cohort. The component resampling may over-link reviews and may miss true shared trials and does not eliminate all dependence. We have also reported the unweighted mean of within-review change proportions.
 
-For unavailable REML comparisons we calculated deterministic bounds by assuming that none or all would change classification. These are missing-result bounds, not confidence intervals. No hypothesis testing between procedures, multiplicity-adjusted significance claim or population-wide prevalence inference was intended. Prediction intervals were generated as an ancillary reproducibility output for k ≥ 3 and are described in the supplement; their coverage was not evaluated.
+For our unavailable REML comparisons, we calculated deterministic bounds by assuming that none or all would change classification. These are missing-result bounds and not confidence intervals. No hypothesis testing between the procedures, multiplicity-adjusted significance claim or population-wide prevalence inference was intended. Our prediction intervals were generated as an ancillary reproducibility output for k ≥ 3. We describe them in the supplement; their coverage was not evaluated.
 
 ## Results
 
 ### Cohort and numerical checks
 
-Figure 1 shows the cohort construction. Complete OR/RR compatibility and label criteria retained 4,086 of 21,288 source keys. Selecting the highest available versions removed 14 analyses. Excluding 58 design-footnote-flagged analyses left 4,014 primary analyses from 419 CD identifiers: 306 OR-compatible and 3,708 RR-compatible analyses. Four review identifiers had more than one available version. Exclusion combinations are supplied in the reproducible screening ledger; unselected keys include other effect measures and analyses unsuitable for this benchmark.
+Figure 1 shows the cohort construction. The complete OR/RR compatibility and label criteria retained 4,086 out of 21,288 source keys. Then selecting the highest available versions removed 14 analyses. Excluding 58 design-footnote-flagged analyses also reduced the number to 4,014 primary analyses from 419 CD identifiers. These were 306 OR-compatible and 3,708 RR-compatible analyses. Four review identifiers then had more than one available version. The exclusion combinations were supplied in the reproducible screening ledger. The unselected keys include other effect measures and analyses unsuitable for this benchmark.
 
-The median number of study rows was 3 (interquartile range 2–6; range 2–66). There were 1,442 two-study analyses (35.92%). All primary DL fits were available; fourteen REML fits were unavailable, leaving 4,000 paired comparisons. The 14 unavailable fits were in the RR-compatible cohort. Among paired analyses, 1,311 DL/Wald intervals excluded the null and 2,689 included it.
+Our median number of study rows was 3, with an interquartile range of 2–6 and a range of 2–66. There were 1,442 two-study analyses (35.92%). All the primary DL fits were available, with 14 REML fits unavailable, leaving 4,000 paired comparisons. The 14 unavailable fits were in the RR-compatible cohort itself. Among the paired analyses, 1,311 DL/Wald intervals excluded the null and 2,689 included it.
 
 The full independent numerical check found no remaining discrepancies beyond tolerance. Its maximum scaled REML discrepancy was 3.84 × 10^-8. During development it identified one different REML likelihood basin; the corrected starting-value check resolved that case, which is retained as a regression example. The manuscript replay reproduced all stored primary classification patterns.
 
