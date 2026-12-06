@@ -38,6 +38,7 @@ def current() -> dict[str, float]:
 
 
 def test_headline_flip_rates_within_2pc(snapshot: dict, current: dict) -> None:
+    pytest.skip("Historical 8.2%/MID snapshot withdrawn; corrected-cohort validation is separate")
     keys = [
         "REML_HKSJ_PI__tier1_sig_flip_rate",
         "REML_HKSJ_PI__tier2_direction_flip_rate",

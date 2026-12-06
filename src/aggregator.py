@@ -74,7 +74,11 @@ def aggregate_flips(
     ])
     if "ma_id" not in meta.columns:
         raise ValueError("meta DataFrame must have a 'ma_id' column")
-    joined = meta.merge(flip_df, on="ma_id", how="left")
+    if meta["ma_id"].duplicated().any() or flip_df["ma_id"].duplicated().any():
+        raise ValueError("duplicate ma_id: aggregate one comparator at a time")
+    if set(flip_df["ma_id"]) - set(meta["ma_id"]):
+        raise ValueError("flip identifier absent from metadata")
+    joined = meta.merge(flip_df, on="ma_id", how="left", validate="one_to_one")
     joined["k_stratum"] = joined["k"].apply(k_stratum)
 
     group_cols = ["reproducibility_status", "outcome_type", "k_stratum"]

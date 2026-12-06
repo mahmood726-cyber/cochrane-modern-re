@@ -1,0 +1,35 @@
+{
+  "checked_on": "2026-12-06",
+  "pinned_source_commit": "c9115b3acde1a0c4df2834de3b57ce1f74322f85",
+  "initial_data_commit": "cdc933f739307a57340a377c7c68a1815476f825",
+  "initial_commit_time_utc": "2025-10-22T23:01:52+01:00",
+  "initial_rda_files": 501,
+  "update_commit": "de39438e7663ab0e593b7109c0133256823fd0b7",
+  "update_commit_time_utc": "2026-04-08T05:38:25+01:00",
+  "update_commit_message": "Add 94 new Cochrane pairwise datasets (501 \u2192 595 meta-analyses)\n\nIncremental update from Cochrane Library (April 2026).\n99 new reviews scraped, 96 downloaded, 94 new pairwise\ndata-rows converted to .rda. Fix R conversion script paths.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>",
+  "added_rda_files": 94,
+  "pinned_rda_files": 595,
+  "initial_501_git_blobs_unchanged": true,
+  "all_94_additions_from_single_update": true,
+  "latest_added_review": {
+    "source_file": "data/CD014221_pub2_data.rda",
+    "doi": "10.1002/14651858.cd014221.pub2",
+    "review_publication_date": "2026-04-07",
+    "title": "Antibiotic treatment for low back pain, radicular pain, or both",
+    "date_source": "Crossref publisher-deposited publication metadata",
+    "source_url": "https://api.crossref.org/works/10.1002/14651858.cd014221.pub2",
+    "pinned_git_blob_sha": "4aa2ab63d7343a563e24d51dde726ea9e30dd82e"
+  },
+  "latest_publication_date_primary_confirmation": "https://www.cochrane.org/evidence/CD014221_can-antibiotics-help-improve-low-back-pain-radicular-pain-pain-radiating-down-leg-lower-back-or-both",
+  "review_dates_checked": 94,
+  "crossref_dates": 93,
+  "cochrane_page_fallback_dates": 1,
+  "inferred_final_download_window": [
+    "2026-04-07",
+    "2026-04-08"
+  ],
+  "inference": "Latest review publication and update commit bracket the final acquisition, assuming contemporaneous review availability and recorded repository timestamps. This is an inferred window, not an original download log.",
+  "exact_download_timestamp_retained": false,
+  "superseded_manuscript_date": "2026-03-04",
+  "scientific_inputs_or_results_changed": false
+}

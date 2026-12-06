@@ -1,0 +1,6 @@
+Paired contrast,"Loss, n","Gain, n","Any change, n/N (%)"
+DL/Wald to REML/Wald,23,43,"66/4,000 (1.65)"
+REML/Wald to REML/HKSJ,498,118,"616/4,000 (15.40)"
+REML/Wald to REML/modified HKSJ,659,0,"659/4,000 (16.48)"
+REML/HKSJ to REML/modified HKSJ,279,0,"279/4,000 (6.97)"
+REML/Wald to Conditional HKSJ/Wald,202,4,"206/4,000 (5.15)"
