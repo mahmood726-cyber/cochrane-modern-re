@@ -10,13 +10,13 @@ The paper's defensible contribution is a reproducible methodological replication
 
 ## Items for the author's final version
 
-| Item | Required completion |
+| Item | Status or required completion |
 |---|---|
 | Authorship | Confirm the full author list, order, contributions and approval of the final wording. AI systems are not authors. |
 | Affiliation and contact | Confirm the institution(s) under which the work was performed, correspondence email and ORCID where applicable. No affiliation or ORCID is invented. |
 | Funding and interests | Supply accurate funding, material support and competing-interest declarations, including journal/editorial roles where relevant. The draft does not assume “none.” |
-| Ethics | Confirm the applicable institutional statement for reuse of aggregate published data. The manuscript states the actual data use without inventing an ethics decision or approval number. |
-| AI disclosure | Confirm systems, versions or dates where available, tasks performed and the human checks completed. This draft discloses AI assistance and does not claim human verification that has not occurred. |
+| Ethics | The author confirms that institutional ethics approval was not required for this use of published aggregate data. No individual participant records were accessed and no participants were recruited. No formal approval number or waiver document is invented. |
+| AI disclosure and human verification | Claude Code and Codex are identified. The author confirms human verification of all analytical data and that the initial AI-assisted sections were checked and rewritten in their own words. The manuscript also discloses Codex editing assistance. Independent primary-trial re-extraction or risk-of-bias re-adjudication is not asserted. |
 | Dataset acquisition | Repository history records 501 datasets on 22 October 2025 and 94 additions on 8 April 2026. The latest added review was published on 7 April 2026, supporting a final download window of 7–8 April 2026; a separate download timestamp is not retained. The manuscript reports the final update date precisely. Complete website coverage is not asserted. Re-downloading is not required. |
 
 ## Independent scientific review

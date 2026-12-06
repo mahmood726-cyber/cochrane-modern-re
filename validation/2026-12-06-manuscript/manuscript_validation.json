@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "status": "unpublished author-review manuscript 1.8",
+  "status": "unpublished author-review manuscript 1.9",
   "computational_baseline_commit": "51c5ed9a15f752e40f4d119370fb1cdf6ab6a0fc",
   "source_commit": "c9115b3acde1a0c4df2834de3b57ce1f74322f85",
   "numeric_input_sha256": "ecd7a18b5310f2d2657a745dc71db13f3c28d2d8500489ca5f61032bdf63397a",
@@ -14,7 +14,7 @@
     "structural_check": "passed"
   },
   "visual_inspection": {
-    "main_pages": 16,
+    "main_pages": 17,
     "supplement_pages": 7,
     "author_handoff_pages": 2,
     "every_page_inspected": true,
@@ -28,13 +28,13 @@
   ],
   "registration": "exploratory amendments; no prospective registration asserted",
   "files_sha256": {
-    "paper/AUTHOR_REVIEW_AND_EDITORIAL_HANDOFF.md": "b121b430270d56d4a8b03816fb589708e435f7a270bb874462d036e00dcc7a42",
+    "paper/AUTHOR_REVIEW_AND_EDITORIAL_HANDOFF.md": "8adfe4a8b30ce9f04edcb7d65ca7efcae726dc66f25d0561a8b2b21d321fc9d5",
     "paper/CHECK_CLOSURE_2026-12-05.md": "5203c598feec8c26c92ada47a5693bb42ed267495acab1f5a31389bbef49465c",
     "paper/SCIENTIFIC_REPAIR_REPORT.md": "525e86b60274172ec0d855d33a06b96de6259417b7aed71f3e4e5f3217f5a536",
     "paper/figures/figure_1_cohort_flow.svg": "0d2f4c7f5eb3eb14c8a139f95170ee91539f61c4e58f9c1cb2786fcb42ac6923",
     "paper/figures/figure_2_directed_changes.svg": "bb4feeba68b8f7a235815693f11c89f7d61364a61760112915e10a05564dfaf3",
     "paper/figures/figure_3_interval_widths.svg": "245c3bf83edfe680ba5891a08c215fc0ce3a8d46b3e2e49f86e65777f480d64e",
-    "paper/manuscript.md": "976543ad1ae24575e6c26ca149769d24a4de08d3451c5b5360715ae7d18cca6c",
+    "paper/manuscript.md": "5f0a2112f55b06aa88b7ec763d56cd3f6af8b5272aeb3091f201ebb7eecc4968",
     "paper/supplementary_methods.md": "535e8e1ebc29119c5184b8b9be4f54b8c36b76e4cb52ac72cf5bec551b8c8764",
     "paper/tables/cohort_characteristics.csv": "ceb29b23667be56a56c421b97ab3f0848ff30dbff23cdb01e8e0b985aad983ed",
     "paper/tables/continuous_method_comparisons.csv": "d8297fb2953c3e6e88e6782695236257f035eedd6335f034fa4cbd5b525332da",
@@ -55,7 +55,7 @@
     "scripts/build_publication_assets.py": "852ee192768d2b7ff4aebeacd345775ff5a54b5d338e569b1ab6a904d0e2a6ce",
     "scripts/prepare_manuscript_results.py": "a72a1443381c1b02d7a5b8c7a160ddb61ec9127d9aa6e5e415b35d63efa0c43c",
     "tests/test_manuscript_evidence.py": "c1ce199147dc28e60fda60c449002c2eef288a5c66f36a202419330a78c813de",
-    "paper/AUTHOR_REVISION_LOG.md": "536bad4b39cf960c59eecea90e0c6b92a0ad94360e1341fb0a24ca6adc34c8bd",
+    "paper/AUTHOR_REVISION_LOG.md": "cd72dfb15d7bb54c76291cb43c76dbbeed40e25083d891b4560afaca26589352",
     "validation/2026-12-06-acquisition/README.md": "629a882b13fb34880d5e965a0f31db3c961f15b489946973dfa4ad8d213cec70",
     "validation/2026-12-06-acquisition/acquisition_chronology.json": "938edbebabb39f08df10167674994cafc12f6161a9c22ff21963eedb75bd8b20",
     "validation/2026-12-06-acquisition/april_2026_added_review_dates.csv": "8a089f1b5496e44d925c9ee58d884a68740c4fa96a7b21276c5eaf44b7602f09"
@@ -364,5 +364,88 @@
       16
     ],
     "scope_verified": "version and dictated Results range only; earlier text, formulas, numerical results and subsequent manuscript unchanged"
+  },
+  "author_revision_1_9": {
+    "scope": "remaining estimator Results, interval widths, sensitivities, Discussion, Conclusions and confirmed author declarations",
+    "scientific_calculations_changed": false,
+    "data_and_tables_changed": false,
+    "technical_corrections": [
+      "616 paired changes",
+      "2689 baseline-nonsignificant analyses",
+      "49.05 percent modified-HKSJ loss among baseline-significant analyses",
+      "lowercase q and k \u2265 3",
+      "232/4014 conditional upper bound",
+      "304 components with candidate component spanning 87 reviews",
+      "14.98 to 18.50 percent component interval",
+      "17.03 percent unweighted within-review mean",
+      "dependent analyses; OR and RR; Wald intervals; sparse-data and replication terminology"
+    ],
+    "values_checked_against": [
+      "paper/tables/continuous_method_comparisons.csv",
+      "paper/tables/effect_family_and_k_sensitivity.csv",
+      "validation/2026-12-05-source-checks/sensitivity_summary.csv"
+    ],
+    "author_confirmations_recorded": {
+      "date": "2026-12-06",
+      "source": "author dictation in this conversation",
+      "institutional_ethics_approval": "author confirms not required for published aggregate data",
+      "individual_participant_records_accessed": false,
+      "new_participants_recruited": false,
+      "human_verification": "author confirms all data used in analyses underwent human verification",
+      "AI_systems": [
+        "Claude Code",
+        "Codex"
+      ],
+      "writing": "initial AI-assisted sections checked and rewritten by author; Codex transcription, language and manuscript editing disclosed",
+      "independent_primary_trial_reextraction_asserted": false
+    },
+    "pending_author_details": [
+      "affiliation",
+      "correspondence",
+      "funding",
+      "competing interests",
+      "final contributions and approval"
+    ],
+    "preserved_verbatim": [
+      "data/code availability paragraph",
+      "all four tables and notes",
+      "all three figures and captions",
+      "references",
+      "earlier dictated text outside amended range"
+    ],
+    "supplement_unchanged": true,
+    "unfinished_final_instruction": "Also keep all the\u2026; no remaining material removed",
+    "new_numerical_run": false,
+    "native_footnotes": 19,
+    "native_footnote_check": "passed",
+    "main_pages": 17,
+    "changed_pages_visually_inspected": [
+      1,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "unchanged_pages_pixel_identical_to_previously_inspected_proof": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "author_handoff_pages": 2,
+    "author_handoff_changed_pages_visually_inspected": [
+      1
+    ],
+    "author_handoff_unchanged_pages_pixel_identical_to_previously_inspected_proof": [
+      2
+    ]
   }
 }
