@@ -32,3 +32,20 @@ not prospective registration. No backdating is intended. Current results, source
 limits, sensitivity analyses and prior literature are recorded in
 paper/CHECK_CLOSURE_2026-12-05.md. Original settings metadata remain unavailable;
 no original published model/conclusion replay is claimed.
+
+## Manuscript amendment, 6 December 2026
+
+A complete author-review manuscript is now prepared. The numeric input hash,
+primary cohort and stored classification results remain unchanged. Additional
+exploratory outcomes describe within-analysis interval-width ratios, absolute
+point-estimate changes, OR/RR and study-count strata, and the three q=0 HKSJ
+intervals. The independent Python equations reproduce all 4,000 frozen primary
+classification patterns before these summaries are generated. Previously
+unavailable R fits remain unavailable. These additional analyses are not
+prospectively registered.
+
+Direct Cochrane download and extraction is the source workflow. The retained RDA
+snapshot is the reproducible analytical source. Re-downloading the original ZIPs
+is not a condition of preparing the specified benchmark manuscript. The absence
+of original settings limits claims about original pooled models; it does not
+imply unreliable Cochrane origin.

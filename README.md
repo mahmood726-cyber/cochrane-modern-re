@@ -1,18 +1,22 @@
 # cochrane-modern-re
 
-**Unpublished methods study — source-format and numerical checks updated on
-5 December 2026.** The proposed article uses a conservative binary benchmark.
+**Unpublished methods study — complete author-review manuscript prepared on
+6 December 2026.** The article uses a restricted binary benchmark.
 The original 8.2% headline and clinical-MID claims are withdrawn.
 
-The author confirms direct Cochrane downloads. We checked the processing and
+The source workflow downloaded and extracted data directly from Cochrane. We checked the processing and
 interpretation of the converted export rows, including comparison identifiers,
 applicability, effect-family compatibility, export rounding, review versions,
-design footnotes, and dependence sensitivities. The original ZIP/settings CSVs
-have not been located, so their byte identity and original pooled-model settings
-are not claimed verified. Independent human peer review remains required before
+design footnotes, and dependence sensitivities. The retained RDA snapshot is the reproducible analytical source. Original settings
+CSVs are unavailable, so original pooled-model settings are not claimed reconstructed.
+Re-downloading is not a condition of drafting this benchmark. Independent human peer review remains required before
 publication.
 
-See [the current check-closure report](paper/CHECK_CLOSURE_2026-12-05.md).
+Read the [complete manuscript](paper/manuscript.md), [supplementary methods](paper/supplementary_methods.md),
+and [author/editorial handoff](paper/AUTHOR_REVIEW_AND_EDITORIAL_HANDOFF.md).
+Four machine-readable publication tables, a full primary-analysis inventory and
+three vector figures are under `paper/tables/` and `paper/figures/`.
+The [check-closure report](paper/CHECK_CLOSURE_2026-12-05.md) records the preceding validation.
 The [earlier repair record](paper/SCIENTIFIC_REPAIR_REPORT.md) is retained as history.
 Current evidence is under `validation/2026-12-05-source-checks/`; older validation
 files describe earlier diagnostic runs rather than the proposed manuscript cohort.
@@ -119,3 +123,14 @@ are retained for traceability, not as the proposed article's release path.
 The analysis-plan amendments follow initial results and are not prospectively
 registered. No DOI or independent human sign-off is asserted. Code is MIT; see
 LICENSE. Source documentation and reuse context are linked in the closure report.
+
+## Rebuild the manuscript outputs
+
+Install publication dependencies with `pip install -e ".[dev,publication]"`.
+After constructing the source-compatible inputs at `outputs/manuscript_source_rebuild`, run
+`python scripts/prepare_manuscript_results.py`, `python scripts/build_publication_assets.py`,
+and `python scripts/build_manuscript_documents.py --output-dir /absolute/path/to/exports`.
+The manuscript replay preserves recorded R failures and requires exact reproduction
+of every primary classification pattern. Its interval-width summaries and the
+three degenerate HKSJ cases are additional exploratory analyses. PDF rendering
+and final citation style follow the chosen production environment.

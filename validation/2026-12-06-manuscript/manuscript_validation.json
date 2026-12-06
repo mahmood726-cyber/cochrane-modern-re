@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-06",
+  "status": "unpublished author-review manuscript 1.0",
+  "computational_baseline_commit": "51c5ed9a15f752e40f4d119370fb1cdf6ab6a0fc",
+  "source_commit": "c9115b3acde1a0c4df2834de3b57ce1f74322f85",
+  "numeric_input_sha256": "ecd7a18b5310f2d2657a745dc71db13f3c28d2d8500489ca5f61032bdf63397a",
+  "source_constructor_rebuilt": true,
+  "all_4000_primary_classification_patterns_reproduced": true,
+  "recorded_R_failures_preserved": 14,
+  "new_focused_tests": "24 passed; no failures or skips",
+  "previous_full_computational_suite": "113 passed at computational baseline; not represented as a new full-R run",
+  "native_footnotes": {
+    "main_references": 19,
+    "structural_check": "passed"
+  },
+  "visual_inspection": {
+    "main_pages": 16,
+    "supplement_pages": 7,
+    "author_handoff_pages": 2,
+    "every_page_inspected": true,
+    "blank_pages_and_clipping": "none in final inspection"
+  },
+  "manuscript_additions": [
+    "interval-width ratios",
+    "absolute point-estimate differences",
+    "effect-family/study-count sensitivity",
+    "three degenerate HKSJ intervals and nondegenerate sensitivity"
+  ],
+  "registration": "exploratory amendments; no prospective registration asserted",
+  "files_sha256": {
+    "paper/AUTHOR_REVIEW_AND_EDITORIAL_HANDOFF.md": "933b0c5e2a184d475e4a6c5c28ce0da734895b09917869a17314e4417890e9e8",
+    "paper/CHECK_CLOSURE_2026-12-05.md": "5203c598feec8c26c92ada47a5693bb42ed267495acab1f5a31389bbef49465c",
+    "paper/SCIENTIFIC_REPAIR_REPORT.md": "525e86b60274172ec0d855d33a06b96de6259417b7aed71f3e4e5f3217f5a536",
+    "paper/figures/figure_1_cohort_flow.svg": "0d2f4c7f5eb3eb14c8a139f95170ee91539f61c4e58f9c1cb2786fcb42ac6923",
+    "paper/figures/figure_2_directed_changes.svg": "bb4feeba68b8f7a235815693f11c89f7d61364a61760112915e10a05564dfaf3",
+    "paper/figures/figure_3_interval_widths.svg": "245c3bf83edfe680ba5891a08c215fc0ce3a8d46b3e2e49f86e65777f480d64e",
+    "paper/manuscript.md": "017b6d4258374cbd8f324665e91007a2ce645899e45a6f569ad108c5d5923414",
+    "paper/supplementary_methods.md": "535e8e1ebc29119c5184b8b9be4f54b8c36b76e4cb52ac72cf5bec551b8c8764",
+    "paper/tables/cohort_characteristics.csv": "ceb29b23667be56a56c421b97ab3f0848ff30dbff23cdb01e8e0b985aad983ed",
+    "paper/tables/continuous_method_comparisons.csv": "d8297fb2953c3e6e88e6782695236257f035eedd6335f034fa4cbd5b525332da",
+    "paper/tables/degenerate_hksj_intervals.csv": "f4964ed08faf0c8b4eb9d4ca708329bf75c764ee86274ff06b26d7f06884b3cf",
+    "paper/tables/effect_family_and_k_sensitivity.csv": "ea0fcfb2d85b22be1f95c7829ede59595157baa613f81830aa4d43a1856af015",
+    "paper/tables/manuscript_facts.json": "51d23dad1f61f2404b920e910af975e2b096cd213b540bfa30da0ad8a334b3ec",
+    "paper/tables/nondegenerate_interval_sensitivity.csv": "a04a8f73e9782d9bff5607dfe14a6fa1d599e338e9e9ef329e02d300e083536c",
+    "paper/tables/primary_analysis_inventory.csv": "4ff05b1131a7fe5da77792a3bcead2e401bc837d490212019bb3db22ac516a73",
+    "paper/tables/primary_effect_families.csv": "975af29de4f18370cedbf8eed931f7cb3489d76091a19dc1e7277f581a88f77a",
+    "paper/tables/primary_study_counts.csv": "9bbd57d52ae3e9c82e2931d3232d632a604535fff3bb72e211bf5ce712f42192",
+    "paper/tables/publication_tables.json": "9c813d2041b9b7e8758438596342da215c52f5333909c2737d0083e4be060a2a",
+    "paper/tables/source_screening_reason_combinations.csv": "69238a6125f20dc29e56bdc0ffb1975c2c793ebbb08944893432e7f836336c66",
+    "paper/tables/table_1.csv": "50b16ec34d181a15516cbe0b17a8cf100a8b726060597463f01dc4ff33cf85e0",
+    "paper/tables/table_2.csv": "d8c384e9607408d889e8b7faca589e9d07c7f3e12d233d3b71006948e001e59f",
+    "paper/tables/table_3.csv": "ed635c9d5f629eccc69312477cb5313142eb16ab8d8e7ef64f0a775034eb9cc3",
+    "paper/tables/table_4.csv": "bfac36436d27c4f273c602698b0d5f2229e9a5965c5e9cb823c448e639c41cc0",
+    "scripts/build_manuscript_documents.py": "079ac56a9a1ab39712eef070571fa8e6e3776148038a0a1da916c3512176fe5b",
+    "scripts/build_publication_assets.py": "852ee192768d2b7ff4aebeacd345775ff5a54b5d338e569b1ab6a904d0e2a6ce",
+    "scripts/prepare_manuscript_results.py": "a72a1443381c1b02d7a5b8c7a160ddb61ec9127d9aa6e5e415b35d63efa0c43c",
+    "tests/test_manuscript_evidence.py": "c1ce199147dc28e60fda60c449002c2eef288a5c66f36a202419330a78c813de"
+  }
+}

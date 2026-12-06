@@ -7,14 +7,14 @@ authors:
     given-names: Mahmood
     email: mahmood726@gmail.com
 repository-code: "https://github.com/mahmood726-cyber/cochrane-modern-re"
-url: "https://mahmood726-cyber.github.io/cochrane-modern-re/"
+url: "https://github.com/mahmood726-cyber/cochrane-modern-re"
 abstract: >-
-  Unreleased prepublication scientific repair of common-measure random-effects
-  sensitivity comparisons in a Cochrane-derived corpus. Historical headline
-  percentages are withdrawn pending audited reanalysis and source validation.
+  Unreleased prepublication analysis of heterogeneity estimation and interval
+  choice in a source-compatible Cochrane-derived binary benchmark. Full
+  numerical checks and an author-review manuscript are provided.
 keywords:
   - meta-analysis
   - random-effects
   - numerical validation
 license: MIT
-version: 0.2.0-dev
+version: 0.3.0-dev

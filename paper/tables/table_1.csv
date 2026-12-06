@@ -1,0 +1,5 @@
+Procedure,"Loss, n","Gain, n","Any change, n/N (%)"
+REML/Wald,23,43,"66/4,000 (1.65)"
+REML/HKSJ,478,118,"596/4,000 (14.90)"
+REML/modified HKSJ,643,4,"647/4,000 (16.18)"
+Conditional HKSJ/Wald,198,20,"218/4,000 (5.45)"

@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026-12-06 manuscript — unreleased]
+
+- Prepare the complete author-review manuscript, supplementary methods and editorial handoff.
+- Rebuild the frozen source-compatible inputs and reproduce every primary classification pattern.
+- Add continuous interval-width and point-estimate summaries, effect-family/study-count strata and explicit zero-width HKSJ sensitivity.
+- Add self-contained Word export, publication figures, machine-readable tables and a primary-analysis inventory.
+- Replace the historical dashboard with the current unpublished-study overview.
+- Add four cross-artifact scientific consistency checks; 24 manuscript/source-audit tests pass locally.
+
+
 ## [2026-12-05 source checks — unreleased]
 
 - Add full source-row numerical compatibility and export-rounding checks.

@@ -1,0 +1,19 @@
+{
+  "n_primary": 4014,
+  "n_comparable": 4000,
+  "n_review_ids": 419,
+  "k_quantiles": {
+    "0.0": 2.0,
+    "0.25": 2.0,
+    "0.5": 3.0,
+    "0.75": 6.0,
+    "1.0": 66.0
+  },
+  "n_k_two": 1442,
+  "n_reml_tau_zero": 1999,
+  "n_reml_q_lt_one": 2865,
+  "n_reml_q_zero": 3,
+  "independent_classification_patterns_reproduced": true,
+  "frozen_numeric_input_sha256": "ecd7a18b5310f2d2657a745dc71db13f3c28d2d8500489ca5f61032bdf63397a",
+  "continuous_summary_implementation": "Independent Python replay; prior R failures retained; all frozen primary classification patterns reproduced"
+}
