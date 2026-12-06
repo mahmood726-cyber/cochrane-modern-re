@@ -2,7 +2,7 @@
 
 Mahmood Ahmad
 
-Author-review draft 1.3, 6 December 2026. Unpublished methodological research.
+Author-review draft 1.4, 6 December 2026. Unpublished methodological research.
 
 ## Abstract
 
@@ -30,7 +30,7 @@ We have evaluated how heterogeneity estimation and interval choice separately af
 
 ### Design, source and analysis history
 
-We carried out a retrospective, descriptive and methodological study using aggregate records from published reviews. The source data were downloaded directly from the Cochrane website on 4 March 2026, and the exported analysis-row files were converted to R serialised-data (RDA) format in the associated workflow. We have analysed the frozen public Pairwise70 snapshot at commit `c9115b3acde1a0c4df2834de3b57ce1f74322f85`.[^dataset] This contains 595 RDA files, 591 stable Cochrane CD identifiers and 108,732 data rows. This is a snapshot rather than an independently reconstructed search of all Cochrane reviews, and it defines the source population. It includes data from all the Cochrane data packages identified during the download and does not include older reviews without downloadable data packages.
+We carried out a retrospective, descriptive and methodological study using aggregate records from published reviews. The source data were downloaded directly from the Cochrane website, with the final update added to the repository on 8 April 2026, and the exported analysis-row files were converted to R serialised-data (RDA) format in the associated workflow. We have analysed the frozen public Pairwise70 snapshot at commit `c9115b3acde1a0c4df2834de3b57ce1f74322f85`.[^dataset] This contains 595 RDA files, 591 stable Cochrane CD identifiers and 108,732 data rows. This is a snapshot rather than an independently reconstructed search of all Cochrane reviews, and it defines the source population. It includes data from all the Cochrane data packages identified during the download and does not include older reviews without downloadable data packages.
 
 Cochrane packages distinguish study-level analysis rows from overall estimates and analysis settings.[^package] The converted rows are retained and publicly inspectable. The original ZIPs and companion settings files were not available for this reanalysis. Consequently, we did not claim to reproduce the original reviews' pooled-model settings or pooled results. This does not prevent applying explicitly specified methods to the retained study inputs.
 
