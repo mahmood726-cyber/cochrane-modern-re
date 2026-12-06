@@ -1,0 +1,4 @@
+Full local suite: 113 passed, zero failures and skips.
+Full independent numerical check: 4086 DL fits and 16288 converged REML-derived results checked; no discrepancies beyond tolerance.
+Final constructor rebuild reproduced the frozen numeric-input hash and primary eligibility set.
+Original ZIP/settings files have not been located; source byte identity and original model settings are not claimed verified.

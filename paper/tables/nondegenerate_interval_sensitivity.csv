@@ -1,0 +1,5 @@
+comparator,n_comparable,n_changes,n_loss,n_gain
+REML_only,3997,66,23,43
+REML_HKSJ,3997,594,478,116
+REML_HKSJ_PI,3997,647,643,4
+REML_guidance,3997,218,198,20

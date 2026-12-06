@@ -1,3 +1,5 @@
+> Historical pre-audit design. Superseded by README.md and the current manuscript; do not use its proposed denominators or claims as validated findings.
+
 ---
 name: cochrane-modern-re — design spec
 date: 2026-04-21

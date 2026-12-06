@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "DL_analyses_checked": 12666,
+  "REML_analyses_selected": 511,
+  "REML_method_results_checked": 2028,
+  "REML_max_scaled_error": 9.251314463847342e-08,
+  "tolerance_DL": "rtol=atol=1e-8",
+  "tolerance_REML": "rtol=1e-6; atol=1e-7",
+  "seed": 20261205,
+  "scope": "numerical implementation only; source-data and clinical validity not established",
+  "errors": []
+}

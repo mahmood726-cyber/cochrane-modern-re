@@ -18,6 +18,11 @@ jobs:
           r-version: '4.5.2'
 
       - uses: r-lib/actions/setup-renv@v2
+      - name: Expose restored libraries to profile-free R runners
+        shell: Rscript {0}
+        run: |
+          cat(paste0("R_LIBS_USER=", paste(.libPaths(), collapse=.Platform$path.sep), "\n"),
+              file=Sys.getenv("GITHUB_ENV"), append=TRUE)
 
       - uses: actions/setup-python@v5
         with:
@@ -31,6 +36,9 @@ jobs:
           python -m pytest -v \
             tests/test_preflight.py \
             tests/test_contracts.py \
+            tests/test_scientific_audit.py \
+            tests/test_source_checks.py \
+            tests/test_manuscript_evidence.py \
             tests/test_flip_classifier.py \
             tests/test_aggregator.py \
             tests/test_dashboard.py \
@@ -50,6 +58,11 @@ jobs:
           r-version: '4.5.2'
 
       - uses: r-lib/actions/setup-renv@v2
+      - name: Expose restored libraries to profile-free R runners
+        shell: Rscript {0}
+        run: |
+          cat(paste0("R_LIBS_USER=", paste(.libPaths(), collapse=.Platform$path.sep), "\n"),
+              file=Sys.getenv("GITHUB_ENV"), append=TRUE)
 
       - uses: actions/setup-python@v5
         with:
@@ -58,23 +71,7 @@ jobs:
       - name: Install Python package
         run: pip install -e ".[dev]"
 
-      # The loader's unit tests execute MetaAudit's real effect computations,
-      # even on synthetic inputs. Keep this external implementation pinned:
-      # otherwise slow CI fails with ModuleNotFoundError and misses coverage.
-      - name: Checkout pinned MetaAudit loader dependency
-        uses: actions/checkout@v4
-        with:
-          repository: mahmood726-cyber/MetaAudit
-          ref: 7ebdc18811e10ac69349605212a37d140a08a326
-          path: external/MetaAudit
-          persist-credentials: false
-
-      - name: Install MetaAudit loader dependencies
-        run: python -m pip install "pyreadr>=0.5.0" "scipy>=1.10.0"
-
       - name: Slow tier — Bayesian MC + method correctness + loader unit tests
-        env:
-          PYTHONPATH: ${{ github.workspace }}/external/MetaAudit
         run: python -m pytest -v tests/test_methods.py tests/test_bayesmeta_mc.py tests/test_loaders.py
 
       # The separate end-to-end test_integration.py still needs an actual

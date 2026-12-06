@@ -1,3 +1,5 @@
+> Historical pre-audit design. Superseded by README.md and the current manuscript; do not use its proposed denominators or claims as validated findings.
+
 # cochrane-modern-re Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

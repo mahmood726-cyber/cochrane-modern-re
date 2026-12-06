@@ -1,0 +1,301 @@
+{
+  "status": "mismatch_requires_review",
+  "DL_analyses_checked": 12677,
+  "REML_analyses_selected": 511,
+  "REML_method_results_checked": 2036,
+  "REML_max_scaled_error": 0.6263611338162504,
+  "tolerance_DL": "rtol=atol=1e-8",
+  "tolerance_REML": "rtol=2e-4; atol=2e-5",
+  "seed": 20261205,
+  "scope": "numerical implementation only; source-data and clinical validity not established",
+  "errors": [
+    {
+      "ma_id": "CD003333_pub4_data__G1__A2",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.13666955986181417,
+      "tau2_python": 0.0,
+      "tau2_R": 4.667131994417684e-06
+    },
+    {
+      "ma_id": "CD003774_pub5_data__G1__A13",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.008710989948920455,
+      "tau2_python": 0.0,
+      "tau2_R": 4.714876450554305e-06
+    },
+    {
+      "ma_id": "CD004366_pub7_data__G2__A1",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.056598951288069,
+      "tau2_python": 0.0,
+      "tau2_R": 4.348797623299544e-06
+    },
+    {
+      "ma_id": "CD004406_pub6_data__G2__A2",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.08865625028684442,
+      "tau2_python": 0.0,
+      "tau2_R": 4.559523563690064e-06
+    },
+    {
+      "ma_id": "CD005495_pub5_data__G1__A7",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.2784475965656139,
+      "tau2_python": 0.0,
+      "tau2_R": 4.087672594916611e-06
+    },
+    {
+      "ma_id": "CD005595_pub4_data__G3__A4",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.4846889057159149,
+      "tau2_python": 0.0,
+      "tau2_R": 3.643146425435812e-06
+    },
+    {
+      "ma_id": "CD006023_pub4_data__G3__A19",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.11240197688842496,
+      "tau2_python": 0.0,
+      "tau2_R": 7.497843356366347e-07
+    },
+    {
+      "ma_id": "CD006257_pub2_data__G2__A13",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.20011133855542892,
+      "tau2_python": 0.0,
+      "tau2_R": 8.031447403760687e-08
+    },
+    {
+      "ma_id": "CD006448_pub2_data__G7__A1",
+      "method": "REML_HKSJ_PI",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 2.984206986968702e-05,
+      "tau2_python": 0.007745124163706137,
+      "tau2_R": 0.007743385215744966
+    },
+    {
+      "ma_id": "CD006689_pub3_data__G1__A7",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.3878792881677443,
+      "tau2_python": 0.0,
+      "tau2_R": 3.559455958902835e-06
+    },
+    {
+      "ma_id": "CD006689_pub3_data__G3__A5",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.3878792881677443,
+      "tau2_python": 0.0,
+      "tau2_R": 3.559455958902835e-06
+    },
+    {
+      "ma_id": "CD008709_pub4_data__G3__A4",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.06287831366353001,
+      "tau2_python": 0.0,
+      "tau2_R": 4.774512974079498e-06
+    },
+    {
+      "ma_id": "CD008879_pub3_data__G4__A3",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.4987240762499083,
+      "tau2_python": 0.0,
+      "tau2_R": 6.687697071775174e-06
+    },
+    {
+      "ma_id": "CD009609_pub3_data__G1__A9",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.09784398210651847,
+      "tau2_python": 0.0,
+      "tau2_R": 8.776202748294144e-07
+    },
+    {
+      "ma_id": "CD010583_pub6_data__G3__A6",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.4423358947295716,
+      "tau2_python": 0.0,
+      "tau2_R": 3.15916492450098e-06
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G13__A2",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.022161444891039318,
+      "tau2_python": 0.0,
+      "tau2_R": 3.485856339751606e-06
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G17__A16",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.06332059800636088,
+      "tau2_python": 0.0,
+      "tau2_R": 3.064295445012649e-06
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G24__A15",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.20467446026764385,
+      "tau2_python": 0.0,
+      "tau2_R": 5.345437767872762e-07
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G3__A2",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.10939959850373926,
+      "tau2_python": 0.0,
+      "tau2_R": 3.634114978258367e-06
+    },
+    {
+      "ma_id": "CD011689_pub4_data__G59__A11",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.15982633822002426,
+      "tau2_python": 0.0,
+      "tau2_R": 6.421293467734243e-06
+    },
+    {
+      "ma_id": "CD012503_pub3_data__G3__A4",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.09647577704007017,
+      "tau2_python": 0.0,
+      "tau2_R": 2.167344566401722e-06
+    },
+    {
+      "ma_id": "CD012586_pub2_data__G2__A1",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.010237215357823123,
+      "tau2_python": 0.0,
+      "tau2_R": 2.628774152799071e-07
+    },
+    {
+      "ma_id": "CD012942_pub2_data__G8__A2",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.08947430291607314,
+      "tau2_python": 0.0,
+      "tau2_R": 4.870429274499743e-06
+    },
+    {
+      "ma_id": "CD012942_pub2_data__G9__A2",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.3541990772753415,
+      "tau2_python": 0.0,
+      "tau2_R": 3.174067819778841e-06
+    },
+    {
+      "ma_id": "CD013425_pub2_data__G2__A7",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.042138533637781576,
+      "tau2_python": 0.0,
+      "tau2_R": 2.828014847592697e-06
+    },
+    {
+      "ma_id": "CD014792_pub2_data__G1__A6",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.2841669014848908,
+      "tau2_python": 0.0,
+      "tau2_R": 5.936071884298033e-06
+    },
+    {
+      "ma_id": "CD014820_pub2_data__G4__A4",
+      "method": "REML_only",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.00016757302707898165,
+      "tau2_python": 0.0015627642880862358,
+      "tau2_R": 0.001545627920676796
+    },
+    {
+      "ma_id": "CD014820_pub2_data__G4__A4",
+      "method": "REML_HKSJ",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.00017410277545162645,
+      "tau2_python": 0.0015627642880862358,
+      "tau2_R": 0.001545627920676796
+    },
+    {
+      "ma_id": "CD014820_pub2_data__G4__A4",
+      "method": "REML_HKSJ_PI",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.00017410277545162645,
+      "tau2_python": 0.0015627642880862358,
+      "tau2_R": 0.001545627920676796
+    },
+    {
+      "ma_id": "CD014820_pub2_data__G4__A4",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.00017410277545162645,
+      "tau2_python": 0.0015627642880862358,
+      "tau2_R": 0.001545627920676796
+    },
+    {
+      "ma_id": "CD014869_pub2_data__G1__A6",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.10372204752690785,
+      "tau2_python": 0.0,
+      "tau2_R": 3.385919967818896e-06
+    },
+    {
+      "ma_id": "CD014965_pub2_data__G1__A27",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.12466682916078421,
+      "tau2_python": 0.0,
+      "tau2_R": 2.189620274228561e-07
+    },
+    {
+      "ma_id": "CD015266_pub3_data__G1__A19",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.10365321607329904,
+      "tau2_python": 0.0,
+      "tau2_R": 4.294618784171648e-06
+    },
+    {
+      "ma_id": "CD015350_pub2_data__G2__A1",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.0667178555623084,
+      "tau2_python": 0.0,
+      "tau2_R": 4.487114451677128e-06
+    },
+    {
+      "ma_id": "CD015464_pub2_data__G3__A1",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.6263611338162504,
+      "tau2_python": 0.0,
+      "tau2_R": 2.587266813171725e-07
+    },
+    {
+      "ma_id": "CD015875_data__G5__A17",
+      "method": "REML_guidance",
+      "detail": "REML numerical mismatch",
+      "max_scaled_error": 0.3700865522539524,
+      "tau2_python": 0.0,
+      "tau2_R": 1.189945005946048e-07
+    }
+  ]
+}

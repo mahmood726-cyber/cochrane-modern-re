@@ -1,70 +1,56 @@
-name: validate-and-release
+name: audited-full-corpus-validation
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
-
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
 jobs:
   validate:
-    name: Full-corpus validation + dashboard artifact
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: '4.5.2'
-
       - uses: r-lib/actions/setup-renv@v2
-
+      - name: Expose restored libraries to profile-free R runners
+        shell: Rscript {0}
+        run: |
+          cat(paste0("R_LIBS_USER=", paste(.libPaths(), collapse=.Platform$path.sep), "\n"),
+              file=Sys.getenv("GITHUB_ENV"), append=TRUE)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install Python package
-        run: pip install -e ".[dev]"
-
-      # The Pairwise70 .rda corpus and MetaAudit are not redistributable
-      # from this repo. CI expects them to be provisioned via secrets
-      # (for example, downloaded from a private artifact store).
-      #
-      # To enable CI replay:
-      # 1. Upload the Pairwise70 corpus as a GitHub-releases asset on a
-      #    private mirror repo.
-      # 2. Add secrets.PAIRWISE70_URL + secrets.METAAUDIT_URL.
-      # 3. Uncomment the provisioning block below.
-      #
-      # Until then, validate.yml runs only the smoke-fixture validation
-      # as a sanity check.
-      #
-      # - name: Provision external data
-      #   env:
-      #     PAIRWISE70_URL: ${{ secrets.PAIRWISE70_URL }}
-      #     METAAUDIT_URL: ${{ secrets.METAAUDIT_URL }}
-      #   run: |
-      #     curl -fsSL "$PAIRWISE70_URL" | tar -xzf - -C data/
-      #     curl -fsSL "$METAAUDIT_URL" | tar -xzf - -C external/
-      #     echo "PAIRWISE70_DIR=$PWD/data/Pairwise70/data" >> $GITHUB_ENV
-      #     echo "METAAUDIT_DIR=$PWD/external/MetaAudit/metaaudit" >> $GITHUB_ENV
-
-      - name: Run preflight (non-corpus tests only if data unavailable)
-        run: |
-          python -m pytest -v \
-            tests/test_preflight.py \
-            tests/test_contracts.py \
-            tests/test_flip_classifier.py \
-            tests/test_aggregator.py \
-            tests/test_dashboard.py \
-            -k "not integration" || echo "Preflight skipped — external data not provisioned."
-
-      - name: Upload release artifact (docs + outputs)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - run: pip install -e '.[dev]'
+      - name: Checkout pinned corpus
+        uses: actions/checkout@v4
+        with:
+          repository: mahmood726-cyber/Pairwise70
+          ref: c9115b3acde1a0c4df2834de3b57ce1f74322f85
+          path: external/Pairwise70
+          persist-credentials: false
+      - name: Scientific regression and numerical-method tests
+        run: >-
+          python -m pytest -q tests/test_scientific_audit.py
+          tests/test_source_checks.py tests/test_manuscript_evidence.py tests/test_methods.py tests/test_flip_classifier.py
+          tests/test_aggregator.py tests/test_contracts.py
+      - name: Rebuild source-compatible corpus and fit all comparisons
+        run: python analysis/06_complete_scientific_checks.py --data-dir external/Pairwise70/data --out-dir outputs/source_checks
+      - name: Full independent numerical checks
+        run: python scripts/replay_source_effects.py outputs/source_checks --verify-only
+      - name: Retain audit evidence
         uses: actions/upload-artifact@v4
         with:
-          name: cochrane-modern-re-${{ github.ref_name }}
+          name: audited-validation-evidence
           path: |
-            docs/
-            paper/
-            outputs/*.json
+            outputs/source_checks/sensitivity_summary.csv
+            outputs/source_checks/scientific_checks_manifest.json
+            outputs/source_checks/native_method_failures.csv
+            outputs/source_checks/source_analysis_checks.csv
+            outputs/source_checks/independent_numeric_check.json
+            outputs/source_checks/review_version_checks.csv
+            outputs/source_checks/settings_inventory.json
+            outputs/source_checks/export_precision_audit.csv
+            outputs/source_checks/R_session_info.txt
