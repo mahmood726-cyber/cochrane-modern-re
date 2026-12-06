@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "status": "unpublished author-review manuscript 1.4",
+  "status": "unpublished author-review manuscript 1.5",
   "computational_baseline_commit": "51c5ed9a15f752e40f4d119370fb1cdf6ab6a0fc",
   "source_commit": "c9115b3acde1a0c4df2834de3b57ce1f74322f85",
   "numeric_input_sha256": "ecd7a18b5310f2d2657a745dc71db13f3c28d2d8500489ca5f61032bdf63397a",
@@ -34,7 +34,7 @@
     "paper/figures/figure_1_cohort_flow.svg": "0d2f4c7f5eb3eb14c8a139f95170ee91539f61c4e58f9c1cb2786fcb42ac6923",
     "paper/figures/figure_2_directed_changes.svg": "bb4feeba68b8f7a235815693f11c89f7d61364a61760112915e10a05564dfaf3",
     "paper/figures/figure_3_interval_widths.svg": "245c3bf83edfe680ba5891a08c215fc0ce3a8d46b3e2e49f86e65777f480d64e",
-    "paper/manuscript.md": "1e7c8a50e91794374719c01c91896ec781fd0e438605bc6728fd7ba0810979d7",
+    "paper/manuscript.md": "d43ad4a7fa9eeddc982329f64f1325389d2835df872b7b2ba33685061a8f6a05",
     "paper/supplementary_methods.md": "535e8e1ebc29119c5184b8b9be4f54b8c36b76e4cb52ac72cf5bec551b8c8764",
     "paper/tables/cohort_characteristics.csv": "ceb29b23667be56a56c421b97ab3f0848ff30dbff23cdb01e8e0b985aad983ed",
     "paper/tables/continuous_method_comparisons.csv": "d8297fb2953c3e6e88e6782695236257f035eedd6335f034fa4cbd5b525332da",
@@ -55,7 +55,7 @@
     "scripts/build_publication_assets.py": "852ee192768d2b7ff4aebeacd345775ff5a54b5d338e569b1ab6a904d0e2a6ce",
     "scripts/prepare_manuscript_results.py": "a72a1443381c1b02d7a5b8c7a160ddb61ec9127d9aa6e5e415b35d63efa0c43c",
     "tests/test_manuscript_evidence.py": "c1ce199147dc28e60fda60c449002c2eef288a5c66f36a202419330a78c813de",
-    "paper/AUTHOR_REVISION_LOG.md": "a3ea58ba468141508cf28c4facf0a932aec56dc22815f6ed260b50e43a5b51cf",
+    "paper/AUTHOR_REVISION_LOG.md": "1dc732a349105ba4b6143b9045ea2c665f08b631c0010962d1e3451cd223b4b6",
     "validation/2026-12-06-acquisition/README.md": "629a882b13fb34880d5e965a0f31db3c961f15b489946973dfa4ad8d213cec70",
     "validation/2026-12-06-acquisition/acquisition_chronology.json": "938edbebabb39f08df10167674994cafc12f6161a9c22ff21963eedb75bd8b20",
     "validation/2026-12-06-acquisition/april_2026_added_review_dates.csv": "8a089f1b5496e44d925c9ee58d884a68740c4fa96a7b21276c5eaf44b7602f09"
@@ -190,5 +190,43 @@
       2
     ],
     "scope_verified": "only version and opening Methods paragraph changed in main manuscript; accepted title, abstract, Introduction, subsequent Methods and results preserved"
+  },
+  "author_revision_1_5": {
+    "scope": "author-dictated package/analysis-history paragraphs, construction and eligibility, and first study-effects paragraph",
+    "scientific_calculations_changed": false,
+    "data_and_tables_changed": false,
+    "technical_corrections": [
+      "ZIPs/settings unavailable for this reanalysis; original download failure not asserted",
+      "every included row must pass compatibility",
+      "full 10^-10 times (1 + absolute calculated value) tolerance retained",
+      "highest available suffix without assuming latest website version",
+      "clustering and related sample-size adjustments",
+      "log odds ratios or log risk ratios",
+      "no non-events in both arms for second exclusion condition"
+    ],
+    "native_footnotes": 19,
+    "native_footnote_check": "passed",
+    "main_pages": 16,
+    "changed_pages_visually_inspected": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "unchanged_pages_pixel_identical_to_previously_inspected_proof": [
+      2,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "scope_verified": "only dictated Methods range and version changed; acquisition paragraph, earlier dictated text, subsequent Methods and results preserved"
   }
 }
