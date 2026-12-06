@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "status": "unpublished author-review manuscript 1.1",
+  "status": "unpublished author-review manuscript 1.2",
   "computational_baseline_commit": "51c5ed9a15f752e40f4d119370fb1cdf6ab6a0fc",
   "source_commit": "c9115b3acde1a0c4df2834de3b57ce1f74322f85",
   "numeric_input_sha256": "ecd7a18b5310f2d2657a745dc71db13f3c28d2d8500489ca5f61032bdf63397a",
@@ -34,7 +34,7 @@
     "paper/figures/figure_1_cohort_flow.svg": "0d2f4c7f5eb3eb14c8a139f95170ee91539f61c4e58f9c1cb2786fcb42ac6923",
     "paper/figures/figure_2_directed_changes.svg": "bb4feeba68b8f7a235815693f11c89f7d61364a61760112915e10a05564dfaf3",
     "paper/figures/figure_3_interval_widths.svg": "245c3bf83edfe680ba5891a08c215fc0ce3a8d46b3e2e49f86e65777f480d64e",
-    "paper/manuscript.md": "ce2e805cea565f8cfb4f5b5d5e224d3aba8b984dd42fbae14495a49a35f93ab4",
+    "paper/manuscript.md": "e9da3ad28be5a75fbbc5d2959cda9177b6d3d6835dabaa0621d6fbe9f50ab0ab",
     "paper/supplementary_methods.md": "535e8e1ebc29119c5184b8b9be4f54b8c36b76e4cb52ac72cf5bec551b8c8764",
     "paper/tables/cohort_characteristics.csv": "ceb29b23667be56a56c421b97ab3f0848ff30dbff23cdb01e8e0b985aad983ed",
     "paper/tables/continuous_method_comparisons.csv": "d8297fb2953c3e6e88e6782695236257f035eedd6335f034fa4cbd5b525332da",
@@ -55,7 +55,7 @@
     "scripts/build_publication_assets.py": "852ee192768d2b7ff4aebeacd345775ff5a54b5d338e569b1ab6a904d0e2a6ce",
     "scripts/prepare_manuscript_results.py": "a72a1443381c1b02d7a5b8c7a160ddb61ec9127d9aa6e5e415b35d63efa0c43c",
     "tests/test_manuscript_evidence.py": "c1ce199147dc28e60fda60c449002c2eef288a5c66f36a202419330a78c813de",
-    "paper/AUTHOR_REVISION_LOG.md": "2b61b528cec8304bde3893faf1e22d122f473b077716d157f873f2eaf886de77"
+    "paper/AUTHOR_REVISION_LOG.md": "af96a438606a165f6f51f9860be0acc42c6114ffd4c32f3a195d70366c7c5279"
   },
   "author_revision_1_1": {
     "scope": "author-dictated title and abstract; transcription/punctuation/statistical-term corrections",
@@ -82,5 +82,32 @@
       15,
       16
     ]
+  },
+  "author_revision_1_2": {
+    "scope": "author-dictated Introduction; transcription, grammar and statistical-term corrections",
+    "scientific_calculations_changed": false,
+    "data_and_tables_changed": false,
+    "main_pages": 16,
+    "changed_pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "unchanged_pages_pixel_identical_to_previously_inspected_proof": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "scope_verified": "approved title/abstract preserved except version number; Methods onward unchanged"
   }
 }
