@@ -2,7 +2,7 @@
 
 Mahmood Ahmad
 
-Author-review draft 1.7, 6 December 2026. Unpublished methodological research.
+Author-review draft 1.8, 6 December 2026. Unpublished methodological research.
 
 ## Abstract
 
@@ -92,15 +92,15 @@ For our unavailable REML comparisons, we calculated deterministic bounds by assu
 
 Figure 1 shows the cohort construction. The complete OR/RR compatibility and label criteria retained 4,086 out of 21,288 source keys. Then selecting the highest available versions removed 14 analyses. Excluding 58 design-footnote-flagged analyses also reduced the number to 4,014 primary analyses from 419 CD identifiers. These were 306 OR-compatible and 3,708 RR-compatible analyses. Four review identifiers then had more than one available version. The exclusion combinations were supplied in the reproducible screening ledger. The unselected keys include other effect measures and analyses unsuitable for this benchmark.
 
-Our median number of study rows was 3, with an interquartile range of 2–6 and a range of 2–66. There were 1,442 two-study analyses (35.92%). All the primary DL fits were available, with 14 REML fits unavailable, leaving 4,000 paired comparisons. The 14 unavailable fits were in the RR-compatible cohort itself. Among the paired analyses, 1,311 DL/Wald intervals excluded the null and 2,689 included it.
+Our median number of study rows was 3, with an interquartile range of 2–6 and a range of 2–66. There were 1,442 two-study analyses (35.92%). All the primary DL fits were available, with 14 REML fits unavailable, leaving 4,000 paired comparisons. The 14 unavailable fits were in the RR-compatible cohort. Among the paired analyses, 1,311 DL/Wald intervals excluded the null and 2,689 included it.
 
-The full independent numerical check found no remaining discrepancies beyond tolerance. Its maximum scaled REML discrepancy was 3.84 × 10^-8. During development it identified one different REML likelihood basin; the corrected starting-value check resolved that case, which is retained as a regression example. The manuscript replay reproduced all stored primary classification patterns.
+The full independent numerical check did not find any remaining discrepancies beyond tolerance. The maximum scaled REML discrepancy was 3.84 × 10^-8. During our development, it identified one different REML likelihood basin, with the corrected starting-value check resolving that case. This was retained as a regression example. The manuscript replay reproduced all stored primary classification patterns.
 
 ### Estimator and confidence-interval effects
 
-Replacing DL with REML while retaining Wald intervals changed CI/null classification in 66/4,000 analyses (1.65%): 23 changed from excluding to including the null, and 43 changed in the opposite direction (Table 1; Figure 2). With the same DL/Wald baseline, the counts were 596/4,000 (14.90%) for unmodified HKSJ, 647/4,000 (16.18%) for modified HKSJ, and 218/4,000 (5.45%) for the conditional rule.
+Replacing DL with REML while retaining Wald intervals changed the CI/null classification in 66 out of 4,000 analyses (1.65%). Of these, 23 changed from excluding to including the null and 43 changed in the opposite direction (Table 1; Figure 2). Furthermore, with the same DL/Wald baseline, the counts were 596/4,000 (14.90%) for unmodified HKSJ, 647/4,000 (16.18%) for modified HKSJ, and 218/4,000 (5.45%) for the conditional rule.
 
-Within the REML fit, replacing Wald with unmodified HKSJ changed classification in 616 analyses, whereas modified HKSJ changed classification in 659 analyses. Applying the floor to unmodified HKSJ changed classification in 279 analyses, all from excluding to including the null (Table 2). These paired transitions cannot be recovered by subtracting the overall percentages in Table 1: the sets of changing analyses overlap differently.
+Within the REML fit, replacing Wald with unmodified HKSJ changed the classification in 616 analyses, whereas modified HKSJ changed the classification in 659 analyses. Applying the floor to unmodified HKSJ changed the classification in 279 analyses, all from excluding to including the null (Table 2). These paired transitions, however, cannot be recovered by subtracting the overall percentages in Table 1. The sets of changing analyses overlap differently.
 
 Modified HKSJ changed 643 of the 1,311 baseline-significant analyses to nonsignificant (49.05%) and changed four of 2,689 baseline-nonsignificant analyses to significant (0.15%). The 49.05% conditional fraction has a different denominator from the overall 16.18% discordance fraction. The procedures produced 1,331, 951, 672 and 1,133 intervals excluding the null for REML/Wald, HKSJ, modified HKSJ and the conditional rule, respectively. These are classifications of newly calculated intervals, not counts of corrected clinical conclusions.
 
